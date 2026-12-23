@@ -19,19 +19,90 @@
   html,body{margin:0;padding:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-    background:
-      radial-gradient(1200px 600px at 15% -10%, #1b2a55 0%, transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, #123244 0%, transparent 55%),
-      var(--bg);
+    background:var(--bg);
     color:var(--fg); -webkit-font-smoothing:antialiased; min-height:100vh;
     padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color:transparent;
   }
+  /* 内容层叠在动态背景之上 */
+  .wrap{position:relative;z-index:1}
+
+  /* ===== 随天气变化的微动背景 ===== */
+  .wxscene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+    background:
+      radial-gradient(1200px 700px at 20% -15%, #1d2f5e 0%, transparent 62%),
+      radial-gradient(900px 560px at 105% 0%, #123a4a 0%, transparent 58%),
+      linear-gradient(180deg,#080d1a,#0a1122 62%,#070c17);}
+  body[data-tod="day"] .wxscene{background:
+      radial-gradient(1200px 700px at 18% -12%, #29486f 0%, transparent 60%),
+      radial-gradient(900px 560px at 104% -2%, #1b5768 0%, transparent 58%),
+      linear-gradient(180deg,#0b1626,#101f36 60%,#0a1322);}
+  .wxscene .orb{position:absolute;top:-70px;right:6%;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle at 40% 38%, rgba(255,238,190,.9), rgba(255,186,88,.26) 46%, transparent 68%);
+    opacity:.55;animation:orbPulse 9s ease-in-out infinite}
+  body[data-tod="day"][data-wx="clear"] .wxscene .orb{width:320px;height:320px;opacity:.8;animation-duration:11s}
+  body[data-tod="night"] .wxscene .orb{width:170px;height:170px;top:-40px;
+    background:radial-gradient(circle at 42% 40%, rgba(232,242,255,.92), rgba(150,190,255,.2) 48%, transparent 70%);opacity:.5}
+  @keyframes orbPulse{0%,100%{transform:scale(1);opacity:.45}50%{transform:scale(1.07);opacity:.68}}
+
+  .wxscene .clouds i{position:absolute;display:block;border-radius:50%;opacity:0;will-change:transform;
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.16), rgba(255,255,255,.06) 45%, transparent 76%);
+    animation:drift linear infinite}
+  .wxscene .clouds i:nth-child(1){width:520px;height:190px;top:5%;left:-22%;animation-duration:72s}
+  .wxscene .clouds i:nth-child(2){width:700px;height:240px;top:20%;left:-38%;animation-duration:98s;animation-delay:-22s}
+  .wxscene .clouds i:nth-child(3){width:420px;height:160px;top:1%;left:-12%;animation-duration:58s;animation-delay:-40s}
+  @keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(165vw,16px,0)}}
+  body[data-wx="cloud"] .wxscene .clouds i{opacity:.9}
+  body[data-wx="partly"] .wxscene .clouds i{opacity:.55}
+  body[data-wx="rain"] .wxscene .clouds i{opacity:.8}
+  body[data-wx="thunder"] .wxscene .clouds i{opacity:.85}
+  body[data-wx="snow"] .wxscene .clouds i{opacity:.65}
+
+  .wxscene .rain{position:absolute;inset:-25% -12%;opacity:0;transition:opacity .7s;will-change:transform;
+    background-image:linear-gradient(100deg,transparent 0 30px,rgba(178,214,255,.20) 30px 31px,transparent 31px 62px);
+    background-size:62px 170px;animation:rainFall 1s linear infinite}
+  body[data-wx="rain"] .wxscene .rain{opacity:.34}
+  body[data-wx="thunder"] .wxscene .rain{opacity:.4;animation-duration:.72s}
+  @keyframes rainFall{from{transform:translate3d(0,-170px,0)}to{transform:translate3d(-30px,0,0)}}
+
+  .wxscene .snow{position:absolute;inset:-12%;opacity:0;transition:opacity .7s;
+    background-image:
+      radial-gradient(2.2px 2.2px at 20% 30%,#fff,transparent 62%),
+      radial-gradient(2px 2px at 70% 62%,#fff,transparent 62%),
+      radial-gradient(1.6px 1.6px at 42% 82%,#fff,transparent 62%),
+      radial-gradient(2.6px 2.6px at 88% 18%,#fff,transparent 62%),
+      radial-gradient(1.8px 1.8px at 12% 66%,#fff,transparent 62%);
+    background-size:320px 320px;animation:snowFall 12s linear infinite}
+  body[data-wx="snow"] .wxscene .snow{opacity:.8}
+  @keyframes snowFall{from{transform:translate3d(0,-320px,0)}to{transform:translate3d(34px,0,0)}}
+
+  .wxscene .stars{position:absolute;inset:0;opacity:0;transition:opacity .9s;
+    background-image:
+      radial-gradient(1.4px 1.4px at 15% 12%,#fff,transparent),
+      radial-gradient(1.2px 1.2px at 62% 8%,#fff,transparent),
+      radial-gradient(1.6px 1.6px at 82% 26%,#fff,transparent),
+      radial-gradient(1.1px 1.1px at 38% 22%,#fff,transparent),
+      radial-gradient(1.3px 1.3px at 8% 38%,#fff,transparent);
+    background-size:340px 340px;animation:twinkle 5s ease-in-out infinite}
+  body[data-tod="night"] .wxscene .stars{opacity:.5}
+  @keyframes twinkle{0%,100%{opacity:.3}50%{opacity:.7}}
+
+  .wxscene .haze{position:absolute;inset:0;opacity:0;transition:opacity .7s;
+    background:linear-gradient(180deg,rgba(186,202,226,.20),transparent 46%)}
+  body[data-wx="fog"] .wxscene .haze{opacity:.95}
+
+  .wxscene .flash{position:absolute;inset:0;background:#dbe9ff;opacity:0}
+  body[data-wx="thunder"] .wxscene .flash{animation:flash 8s steps(1,end) infinite}
+  @keyframes flash{0%,91%,100%{opacity:0}92%{opacity:.20}93%{opacity:0}94%{opacity:.13}95%{opacity:0}}
+
+  @media (prefers-reduced-motion: reduce){ .wxscene *{animation:none!important} }
   a{color:var(--accent);text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
   /* 顶栏 */
   header.top{display:flex;gap:10px;align-items:center;margin:6px 0 14px}
   .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.3px}
-  .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--accent)}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));animation:dotPulse 3.4s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{box-shadow:0 0 8px rgba(90,169,255,.7);opacity:.9}50%{box-shadow:0 0 18px rgba(90,169,255,1);opacity:1}}
   .brand small{display:block;font-weight:400;font-size:11px;color:var(--fg-dim);letter-spacing:.6px}
   .spacer{flex:1}
   .iconbtn{background:var(--card);border:1px solid var(--card-b);color:var(--fg);border-radius:12px;height:38px;min-width:38px;padding:0 12px;font-size:13px;cursor:pointer}
@@ -53,29 +124,40 @@
   .results button:hover{background:rgba(90,169,255,.12)}
   .results .sub{color:var(--fg-dim);font-size:12px;margin-top:2px}
   /* 卡片 */
-  .card{background:var(--card);border:1px solid var(--card-b);border-radius:var(--radius);padding:16px;backdrop-filter:blur(8px)}
+  /* 卡片：去掉 backdrop-filter（手机滚动卡顿的主因），改用半透明实色 + 细描边 */
+  .card{background:linear-gradient(180deg,rgba(30,41,68,.74),rgba(17,25,44,.68));
+    border:1px solid rgba(255,255,255,.095);border-radius:20px;padding:16px;
+    box-shadow:0 12px 30px rgba(3,8,20,.34), inset 0 1px 0 rgba(255,255,255,.05)}
   .grid{display:grid;gap:12px}
   @media(min-width:860px){ .grid.two{grid-template-columns:1.15fr .85fr} }
   /* 当前天气 */
   .now{display:flex;gap:16px;align-items:flex-start}
-  .now .temp{font-size:56px;font-weight:200;line-height:1;letter-spacing:-2px}
-  .now .temp sup{font-size:22px;vertical-align:super;letter-spacing:0}
-  .now .cond{font-size:15px;color:var(--fg);margin-top:6px}
+  .now .temp{font-size:62px;font-weight:250;line-height:.95;letter-spacing:-2.5px;
+    background:linear-gradient(150deg,#ffffff 10%,#b6d6ff 55%,#7ef0d0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+  .now .temp sup{font-size:20px;vertical-align:super;letter-spacing:0;-webkit-text-fill-color:var(--fg-dim);color:var(--fg-dim)}
+  .now .cond{font-size:15px;color:var(--fg);margin-top:8px;letter-spacing:.3px}
   .now .place{font-size:13px;color:var(--fg-dim);margin-top:2px}
   .now .right{margin-left:auto;text-align:right;font-size:12px;color:var(--fg-dim);line-height:1.7}
-  .emoji{font-size:44px;line-height:1;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .emoji{font-size:44px;line-height:1;animation:bob 7s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-  .metric{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:10px}
-  .metric .k{font-size:11px;color:var(--fg-dim)}
-  .metric .v{font-size:15px;margin-top:4px;font-weight:600}
+  .metric{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.028));
+    border:1px solid rgba(255,255,255,.075);border-radius:14px;padding:10px}
+  .metric .k{font-size:11px;color:var(--fg-dim);letter-spacing:.4px}
+  .metric .v{font-size:15px;margin-top:4px;font-weight:600;font-variant-numeric:tabular-nums}
   .hilo{font-size:13px;color:var(--fg-dim);margin-top:10px}
   .hilo b{color:var(--fg);font-weight:600}
   /* 逐小时 */
-  h2.sec{font-size:13px;color:var(--fg-dim);font-weight:600;letter-spacing:1.2px;margin:20px 2px 10px;text-transform:uppercase}
-  .hours{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  h2.sec{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--fg-dim);font-weight:600;letter-spacing:1.4px;margin:22px 2px 10px;text-transform:uppercase}
+  h2.sec::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 8px rgba(90,169,255,.8)}
+  .hours{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x}
   .hours::-webkit-scrollbar{display:none}
-  .hour{flex:0 0 68px;scroll-snap-align:start;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);
-    border-radius:14px;padding:10px 6px}
+  .hour{flex:0 0 68px;scroll-snap-align:start;text-align:center;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.075);border-radius:16px;padding:10px 6px;
+    transition:background .2s,border-color .2s}
+  .hour:first-child{background:linear-gradient(180deg,rgba(90,169,255,.22),rgba(126,240,208,.10));border-color:rgba(90,169,255,.4)}
   .hour .t{font-size:11px;color:var(--fg-dim)}
   .hour .e{font-size:20px;margin:6px 0}
   .hour .v{font-size:14px;font-weight:600}
@@ -85,7 +167,8 @@
   .day{display:grid;grid-template-columns:72px 1fr 46px 92px;gap:8px;align-items:center;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
   .day:last-child{border-bottom:0}
   .day .d{color:var(--fg-dim);font-size:12px}
-  .day .bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#3b82f6,#f59e0b);opacity:.85}
+  .day .bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#4f8dfd,#ffd17a);opacity:.9;
+    box-shadow:0 0 12px rgba(90,169,255,.22)}
   .day .r{text-align:right;font-variant-numeric:tabular-nums}
   .day .r b{font-weight:600}
   .day .r span{color:var(--fg-dim)}
@@ -93,8 +176,10 @@
   .mapcard{margin-top:12px;padding:12px}
   .maptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
   .chip{border:1px solid var(--card-b);background:rgba(255,255,255,.05);color:var(--fg-dim);border-radius:999px;
-    padding:7px 13px;font-size:13px;cursor:pointer;transition:.15s}
-  .chip.on{background:linear-gradient(135deg,rgba(90,169,255,.28),rgba(126,240,208,.22));color:#fff;border-color:rgba(90,169,255,.6)}
+    padding:7px 13px;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .12s}
+  .chip:active{transform:scale(.95)}
+  .chip.on{background:linear-gradient(135deg,rgba(90,169,255,.30),rgba(126,240,208,.22));color:#fff;border-color:rgba(90,169,255,.62);
+    box-shadow:0 4px 14px rgba(90,169,255,.25)}
   #map{height:58vh;min-height:340px;border-radius:14px;overflow:hidden;background:#0a1220}
   @media(min-width:860px){#map{height:520px}}
   .leaflet-container{background:#0a1220;font-family:inherit}
@@ -127,7 +212,16 @@
   .hidden{display:none!important}
 </style>
 </head>
-<body>
+<body data-wx="partly" data-tod="day">
+<div class="wxscene" id="wxscene" aria-hidden="true">
+  <div class="orb"></div>
+  <div class="clouds"><i></i><i></i><i></i></div>
+  <div class="stars"></div>
+  <div class="rain"></div>
+  <div class="snow"></div>
+  <div class="haze"></div>
+  <div class="flash"></div>
+</div>
 <div class="wrap">
 
   <header class="top">
@@ -273,6 +367,25 @@ const WMO = {
 };
 const wmo = (code) => WMO[code] || ['未知','🌡️'];
 
+/* ============ 天气 → 微动背景场景 ============ */
+function applyScene(code, isDay) {
+  let w = 'partly';
+  if (code === 0) w = 'clear';
+  else if (code === 1 || code === 2) w = 'partly';
+  else if (code === 3) w = 'cloud';
+  else if (code === 45 || code === 48) w = 'fog';
+  else if ((code >= 71 && code <= 77) || code === 85 || code === 86) w = 'snow';
+  else if (code >= 95) w = 'thunder';
+  else if (code >= 51) w = 'rain';
+  document.body.dataset.wx = w;
+  if (isDay !== undefined) document.body.dataset.tod = (Number(isDay) === 0) ? 'night' : 'day';
+}
+/* 首屏先用本地时间判断昼夜，拿到数据后再用接口的 is_day 校准 */
+(function () {
+  const h = new Date().getHours();
+  document.body.dataset.tod = (h >= 6 && h < 18) ? 'day' : 'night';
+})();
+
 /* ============ 天气请求 ============ */
 const WX_FIELDS = [
   'current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m',
@@ -311,6 +424,7 @@ async function loadPlace(place, opts = {}) {
 function renderNow(d, place) {
   const c = d.current;
   const [txt, emoji] = wmo(c.weather_code);
+  applyScene(c.weather_code, c.is_day);
   el('nowEmoji').textContent = c.is_day === 0 ? (txt.includes('晴') ? '🌙' : emoji) : emoji;
   el('nowTemp').textContent = fmtT(c.temperature_2m);
   el('nowUnit').textContent = unitSym();
@@ -512,8 +626,10 @@ function initMap() {
 
   useBaseSource(0);
 
-  radarLayer = L.tileLayer('', { opacity: 0.75, maxNativeZoom: 18, zIndex: 300 });
-  cloudLayer = L.tileLayer(GIBS_URL(gibsDate(0)), { opacity: 0.6, maxNativeZoom: 9, zIndex: 250 });
+  /* RainViewer 公开雷达瓦片最高只到 7 级，超过会返回“Zoom Level Not Supported”占位图；
+     设 maxNativeZoom:7 让 Leaflet 在更高缩放时把 7 级瓦片放大显示，而不是去请求不支持的层级 */
+  radarLayer = L.tileLayer('', { opacity: 0.75, minNativeZoom: 1, maxNativeZoom: 7, maxZoom: 19, zIndex: 300 });
+  cloudLayer = L.tileLayer(GIBS_URL(gibsDate(0)), { opacity: 0.6, maxNativeZoom: 9, maxZoom: 19, zIndex: 250 });
 
   marker = L.circleMarker([FALLBACK.latitude, FALLBACK.longitude], {
     radius: 7, color: '#7ef0d0', weight: 2, fillColor: '#5aa9ff', fillOpacity: .9
@@ -597,7 +713,7 @@ el('legend').style.display = 'none';
 
 function updateNote() {
   const parts = [];
-  if (state.layers.radar) parts.push('雷达：过去约 2 小时观测，10 分钟一帧');
+  if (state.layers.radar) parts.push('雷达：过去约 2 小时观测，10 分钟一帧；数据源原生最高 7 级，再放大会是放大显示（不是糊掉了）');
   if (state.layers.clouds) parts.push('云图：NOAA-20 卫星真彩（当日，约几小时前，夜间区域偏暗）');
   if (state.layers.wind) parts.push('风场：Open-Meteo 10 米预报模型风（非实测）');
   el('mapNote').textContent = (parts.length ? parts.join(' · ') : '点击地图任意位置可查看该点天气。');
