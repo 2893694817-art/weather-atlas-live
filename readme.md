@@ -64,3 +64,8 @@ python -m http.server 8091 --bind 127.0.0.1
 - RainViewer 的卫星红外图层目前偶尔返回空数组，所以云图默认走 NASA GIBS；
 - 雷达只覆盖有雷达布站的地区，海上/偏远地区可能没有回波；
 - 境外免费托管（netlify.app / vercel.app / pages.dev）在中国大陆的访问速度不保证，若打不开需换托管或绑定自有域名走 CDN。
+
+
+---
+
+自动部署测试：本行由 2026-12-23 提交，用于验证 GitHub 推送后 Netlify 自动重新发布。
