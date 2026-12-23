@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b1020" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="./leaflet/leaflet.css" />
 <style>
   :root{
     --bg:#080d1a; --bg2:#0d1424; --card:rgba(255,255,255,.055); --card-b:rgba(255,255,255,.10);
@@ -229,7 +229,7 @@
     数据来源：天气预报与风场 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（免费、无需 API Key）；
     雷达与卫星云图 <a href="https://www.rainviewer.com/api.html" target="_blank" rel="noopener">RainViewer</a>（雷达为过去约 2 小时观测，非预报）；
     云图亦可用 <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a>（NOAA-20 真彩，当日）；
-    底图 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 贡献者。
+    底图默认 <a href="https://www.amap.com" target="_blank" rel="noopener">高德地图</a>（国内加载快；加载失败会自动切换到 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>）。
     <br/>说明：雷达/云图为“已观测”数据，天气预报为模型“预报”数据，二者时间含义不同，请勿混用。风场为 10 米高度预报模型风，不是实测风速。
     <div id="buildTag" style="margin-top:8px;opacity:.7">Weather Atlas · 静态版</div>
   </footer>
@@ -237,7 +237,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./leaflet/leaflet.js"></script>
 <script>
 /* ============ 基础状态 ============ */
 const FALLBACK = { name: '太原', latitude: 37.87, longitude: 112.55, admin1: '山西' };
@@ -461,16 +461,58 @@ function gibsDate(offsetDays) {
 }
 const GIBS_URL = (date) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/${date}/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpeg`;
 
+/* ===== 底图源：国内优先（高德），加载失败自动换源 ===== */
+const BASE_SOURCES = [
+  {
+    key: 'amap', name: '高德',
+    url: 'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',
+    options: { subdomains: '1234', maxNativeZoom: 18, attribution: '&copy; <a href="https://www.amap.com" target="_blank">高德地图</a>' }
+  },
+  {
+    key: 'osm', name: 'OpenStreetMap',
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    options: { maxNativeZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> 贡献者' }
+  },
+  {
+    key: 'osmde', name: 'OSM 镜像',
+    url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
+    options: { maxNativeZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> 贡献者' }
+  }
+];
+let baseIdx = 0, baseErrors = 0, baseLoaded = 0;
+
+function useBaseSource(idx, opt) {
+  if (baseLayer) { map.removeLayer(baseLayer); baseLayer = null; }
+  baseIdx = Math.max(0, Math.min(idx, BASE_SOURCES.length - 1));
+  baseErrors = 0;
+  baseLoaded = 0;
+  const s = BASE_SOURCES[baseIdx];
+  baseLayer = L.tileLayer(s.url, Object.assign({ maxZoom: 19 }, s.options)).addTo(map);
+  baseLayer.on('tileload', () => { baseLoaded++; });
+  baseLayer.on('tileerror', () => {
+    baseErrors++;
+    if (baseErrors >= 4 && baseIdx < BASE_SOURCES.length - 1) {
+      useBaseSource(baseIdx + 1, { silent: false });
+    }
+  });
+  baseLayer.on('load', () => { baseErrors = 0; });
+  if (opt && opt.silent === false) toast('底图源已换成 ' + BASE_SOURCES[baseIdx].name);
+  /* 看门狗：8 秒内一张瓦片都没加载出来，说明这个源在当前网络不可用，自动换下一个 */
+  const myIdx = baseIdx;
+  setTimeout(() => {
+    if (baseIdx === myIdx && baseLoaded === 0 && baseIdx < BASE_SOURCES.length - 1) {
+      useBaseSource(baseIdx + 1, { silent: false });
+    }
+  }, 8000);
+}
+
 function initMap() {
   map = L.map('map', { zoomControl: true, attributionControl: true, preferCanvas: true })
         .setView([FALLBACK.latitude, FALLBACK.longitude], 7);
 
-  baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> 贡献者'
-  }).addTo(map);
+  useBaseSource(0);
 
-  radarLayer = L.tileLayer('', { opacity: 0.75, maxNativeZoom: 18, zIndex: 300 }).addTo(map);
+  radarLayer = L.tileLayer('', { opacity: 0.75, maxNativeZoom: 18, zIndex: 300 });
   cloudLayer = L.tileLayer(GIBS_URL(gibsDate(0)), { opacity: 0.6, maxNativeZoom: 9, zIndex: 250 });
 
   marker = L.circleMarker([FALLBACK.latitude, FALLBACK.longitude], {
@@ -507,6 +549,20 @@ function initMap() {
   });
 
   map.on('moveend', () => { if (state.layers.wind) refreshWind(); });
+
+  /* 手机端尺寸修正：容器尺寸变化后重算，避免地图黑屏/空白 */
+  const fixSize = () => { try { map.invalidateSize(); } catch (e) {} };
+  setTimeout(fixSize, 300);
+  setTimeout(fixSize, 1200);
+  setTimeout(fixSize, 2500);
+  window.addEventListener('resize', fixSize);
+  window.addEventListener('orientationchange', () => setTimeout(fixSize, 400));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { fixSize(); setTimeout(fixSize, 500); } });
+  if (window.visualViewport) { try { window.visualViewport.addEventListener('resize', fixSize); } catch (e) {} }
+  if (window.IntersectionObserver) {
+    const io = new IntersectionObserver((ent) => { ent.forEach((x) => { if (x.isIntersecting) fixSize(); }); }, { threshold: 0.05 });
+    io.observe(el('map'));
+  }
 }
 
 /* 图层开关 */

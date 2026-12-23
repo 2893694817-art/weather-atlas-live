@@ -1,6 +1,6 @@
 /* 最小离线壳缓存：只缓存页面与图标，天气数据始终走网络 */
-const CACHE = 'weather-atlas-v1';
-const SHELL = ['./', './index.html', './icon.svg', './manifest.json'];
+const CACHE = 'weather-atlas-v3';
+const SHELL = ['./', './index.html', './icon.svg', './manifest.json', './leaflet/leaflet.css', './leaflet/leaflet.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()).catch(() => {}));
