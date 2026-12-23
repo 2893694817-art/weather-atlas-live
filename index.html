@@ -167,14 +167,67 @@
   .day{display:grid;grid-template-columns:72px 1fr 46px 92px;gap:8px;align-items:center;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
   .day:last-child{border-bottom:0}
   .day .d{color:var(--fg-dim);font-size:12px}
+  .pop-tag{flex:0 0 auto;font-size:10px;color:#9ed0ff;border:1px solid rgba(90,169,255,.32);border-radius:999px;padding:1px 6px;background:rgba(90,169,255,.10)}
   .day .bar{height:6px;border-radius:6px;background:linear-gradient(90deg,#4f8dfd,#ffd17a);opacity:.9;
     box-shadow:0 0 12px rgba(90,169,255,.22)}
   .day .r{text-align:right;font-variant-numeric:tabular-nums}
   .day .r b{font-weight:600}
   .day .r span{color:var(--fg-dim)}
+  /* 空气质量 */
+  .aqicard{--aqi:#5aa9ff}
+  .aqi-top{display:flex;gap:14px;align-items:center}
+  .aqi-num{display:flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums}
+  .aqi-num span{font-size:52px;font-weight:300;line-height:1;letter-spacing:-2px;color:var(--aqi);
+    text-shadow:0 0 26px rgba(90,169,255,.35)}
+  .aqi-num small{font-size:11px;color:var(--fg-dim);letter-spacing:2px}
+  .aqi-meta{flex:1;min-width:0}
+  .aqi-level{font-size:16px;font-weight:700;letter-spacing:.4px}
+  .aqi-primary{font-size:12px;color:var(--fg-dim);margin-top:3px}
+  .aqi-tip{font-size:12px;color:#b9c6e0;margin-top:6px;line-height:1.6}
+  .aqi-meter{position:relative;height:10px;border-radius:10px;margin-top:18px;opacity:.9;
+    background:linear-gradient(90deg,#3fd98a 0 16.66%,#c9e04d 16.66% 33.33%,#ffb020 33.33% 50%,#ff7043 50% 66.66%,#c74bd6 66.66% 83.33%,#a3283c 83.33% 100%)}
+  .aqi-mark{position:absolute;top:50%;left:0;width:4px;height:18px;border-radius:3px;background:#fff;
+    box-shadow:0 0 10px rgba(255,255,255,.9);transform:translate(-50%,-50%);transition:left .9s ease}
+  .aqi-scale{position:relative;height:16px;font-size:10px;color:#6f7d99;margin-top:8px}
+  .aqi-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+  .pollutants{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+  @media(min-width:860px){.pollutants{grid-template-columns:repeat(6,1fr)}}
+  .pol{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:8px 9px}
+  .pol-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+  .pol-k{font-size:11px;color:var(--fg-dim)}
+  .pol-v{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+  .pol-track{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+  .pol-track i{display:block;height:100%;border-radius:4px}
+  .pol-u{font-size:9px;color:#6f7d99;margin-top:4px}
+  .aqi-trendwrap{margin-top:12px}
+  #aqiTrend{width:100%;height:58px;display:block}
+  .aqi-trendlab{display:flex;justify-content:space-between;font-size:10px;color:#6f7d99;margin-top:2px}
+
+  /* 降水时段 */
+  .pr-head{font-size:13px;font-weight:600;margin-bottom:6px}
+  .pr-row{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.06)}
+  .pr-ico{font-size:18px;width:24px;text-align:center}
+  .pr-when{font-size:13px}
+  .pr-desc{font-size:11px;color:var(--fg-dim);margin-top:2px}
+  .pr-empty{font-size:13px;color:var(--fg-dim);padding:6px 0}
+
+  /* 穿衣出行建议 */
+  .advice{display:grid;gap:10px}
+  @media(min-width:860px){.advice{grid-template-columns:repeat(3,1fr)}}
+  .acard{background:linear-gradient(180deg,rgba(30,41,68,.74),rgba(17,25,44,.68));border:1px solid rgba(255,255,255,.095);
+    border-radius:18px;padding:14px;box-shadow:0 10px 26px rgba(3,8,20,.3)}
+  .ac-top{display:flex;align-items:center;gap:8px;font-size:13px;flex-wrap:wrap}
+  .ac-day{font-weight:700;font-size:14px}
+  .ac-emoji{font-size:18px}
+  .ac-wx{color:var(--fg-dim);font-size:12px}
+  .ac-temp{margin-left:auto;font-variant-numeric:tabular-nums}
+  .ac-line{display:flex;gap:8px;font-size:12.5px;line-height:1.75;margin-top:10px;color:#cfd9ee}
+  .ac-tag{flex:0 0 32px;font-size:11px;color:var(--accent);border:1px solid rgba(90,169,255,.35);
+    border-radius:6px;height:18px;line-height:16px;text-align:center;margin-top:2px}
+  .ac-foot{font-size:11px;color:#6f7d99;margin-top:10px}
+
   /* 地图 */
-  .mapcard{margin-top:12px;padding:12px}
-  .maptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .mapcard{margin-top:12px;padding:12px}  .maptools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
   .chip{border:1px solid var(--card-b);background:rgba(255,255,255,.05);color:var(--fg-dim);border-radius:999px;
     padding:7px 13px;font-size:13px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .12s}
   .chip:active{transform:scale(.95)}
@@ -290,11 +343,49 @@
     </div>
   </section>
 
+  <!-- 空气质量（亮点模块） -->
+  <h2 class="sec">空气质量 · 国标 AQI</h2>
+  <div class="card aqicard" id="aqiCard">
+    <div class="aqi-top">
+      <div class="aqi-num"><span id="aqiVal">--</span><small>AQI</small></div>
+      <div class="aqi-meta">
+        <div class="aqi-level" id="aqiLevel">读取中</div>
+        <div class="aqi-primary" id="aqiPrimary">首要污染物 —</div>
+        <div class="aqi-tip" id="aqiTip">正在获取空气质量…</div>
+      </div>
+    </div>
+    <div class="aqi-meter"><i class="aqi-mark" id="aqiMark"></i></div>
+    <div class="aqi-scale">
+      <span style="left:0%">0 优</span>
+      <span style="left:16.6%">50</span>
+      <span style="left:33.3%">100 良</span>
+      <span style="left:50%">150</span>
+      <span style="left:66.6%">200</span>
+      <span style="left:100%">300+</span>
+    </div>
+    <div class="pollutants" id="pollutants"></div>
+    <div class="aqi-trendwrap">
+      <canvas id="aqiTrend" height="58"></canvas>
+      <div class="aqi-trendlab"><span>现在</span><span>+6h</span><span>+12h</span><span>+18h</span><span>+24h</span></div>
+    </div>
+  </div>
+
   <h2 class="sec">逐小时 · 未来 24 小时</h2>
   <div class="hours" id="hours"></div>
 
+  <!-- 降水时段预测 -->
+  <h2 class="sec">降水时段预测</h2>
+  <div class="card">
+    <div class="pr-head" id="precipHead">正在计算…</div>
+    <div class="pr-list" id="precip"></div>
+  </div>
+
   <h2 class="sec">未来 7 天</h2>
   <div class="card"><div class="days" id="days"></div></div>
+
+  <!-- 穿衣 / 出行建议：今天 · 明天 · 后天 -->
+  <h2 class="sec">穿衣与出行建议</h2>
+  <div class="advice" id="advice"></div>
 
   <h2 class="sec">互动天气地图</h2>
   <div class="card mapcard">
@@ -323,6 +414,7 @@
     数据来源：天气预报与风场 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（免费、无需 API Key）；
     雷达与卫星云图 <a href="https://www.rainviewer.com/api.html" target="_blank" rel="noopener">RainViewer</a>（雷达为过去约 2 小时观测，非预报）；
     云图亦可用 <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a>（NOAA-20 真彩，当日）；
+    空气质量（PM2.5 / PM10 / O₃ / NO₂ / SO₂ / CO）来自 <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo Air Quality</a>（CAMS 欧洲中期预报中心的模式数据，非地面监测站实测），AQI 按中国国标 HJ 633-2012 近似计算；
     底图默认 <a href="https://www.amap.com" target="_blank" rel="noopener">高德地图</a>（国内加载快；加载失败会自动切换到 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>）。
     <br/>说明：雷达/云图为“已观测”数据，天气预报为模型“预报”数据，二者时间含义不同，请勿混用。风场为 10 米高度预报模型风，不是实测风速。
     <div id="buildTag" style="margin-top:8px;opacity:.7">Weather Atlas · 静态版</div>
@@ -386,12 +478,327 @@ function applyScene(code, isDay) {
   document.body.dataset.tod = (h >= 6 && h < 18) ? 'day' : 'night';
 })();
 
+/* ============ 中国国标 AQI（HJ 633-2012 近似计算） ============ */
+const IAQI_TABLE = {
+  pm25: [[0,0],[35,50],[75,100],[115,150],[150,200],[250,300],[350,400],[500,500]],
+  pm10: [[0,0],[50,50],[150,100],[250,150],[350,200],[420,300],[500,400],[600,500]],
+  so2:  [[0,0],[50,50],[150,100],[475,150],[800,200],[1600,300],[2100,400],[2620,500]],
+  no2:  [[0,0],[40,50],[80,100],[180,150],[280,200],[565,300],[750,400],[940,500]],
+  co:   [[0,0],[2,50],[4,100],[14,150],[24,200],[36,300],[48,400],[60,500]],
+  o3:   [[0,0],[100,50],[160,100],[215,150],[265,200],[800,300]]
+};
+function iaqi(key, c) {
+  const t = IAQI_TABLE[key];
+  if (c === null || c === undefined || isNaN(c)) return null;
+  if (c <= t[0][0]) return 0;
+  for (let i = 1; i < t.length; i++) {
+    if (c <= t[i][0]) {
+      const c0 = t[i-1][0], i0 = t[i-1][1], c1 = t[i][0], i1 = t[i][1];
+      return Math.round(i0 + (i1 - i0) * (c - c0) / (c1 - c0));
+    }
+  }
+  return 500;
+}
+function calcAqi(v) {
+  const parts = {
+    pm25: iaqi('pm25', v.pm25),
+    pm10: iaqi('pm10', v.pm10),
+    so2:  iaqi('so2', v.so2),
+    no2:  iaqi('no2', v.no2),
+    co:   iaqi('co', v.co === null || v.co === undefined ? null : v.co / 1000),
+    o3:   iaqi('o3', v.o3)
+  };
+  let aqi = 0, primary = null;
+  Object.keys(parts).forEach(k => { if (parts[k] !== null && parts[k] > aqi) { aqi = parts[k]; primary = k; } });
+  return { aqi: Math.round(aqi), primary: aqi > 50 ? primary : null, parts };
+}
+const AQI_LEVELS = [
+  { max: 50,   name: '优',       color: '#3fd98a', tip: '空气很好，适合户外活动。' },
+  { max: 100,  name: '良',       color: '#c9e04d', tip: '可正常户外活动，极敏感人群留意体感。' },
+  { max: 150,  name: '轻度污染', color: '#ffb020', tip: '老人、小孩、呼吸道疾病人群减少长时间户外。' },
+  { max: 200,  name: '中度污染', color: '#ff7043', tip: '建议戴口罩，减少户外运动。' },
+  { max: 300,  name: '重度污染', color: '#c74bd6', tip: '尽量待在室内，必须外出戴 N95。' },
+  { max: 9999, name: '严重污染', color: '#a3283c', tip: '避免外出，关窗并开净化器。' }
+];
+const aqiLevel = (a) => AQI_LEVELS.find(l => a <= l.max) || AQI_LEVELS[AQI_LEVELS.length - 1];
+const POLLUTANTS = [
+  { key: 'pm25', label: 'PM2.5', unit: 'µg/m³' },
+  { key: 'pm10', label: 'PM10', unit: 'µg/m³' },
+  { key: 'o3',   label: 'O₃',    unit: 'µg/m³' },
+  { key: 'no2',  label: 'NO₂',   unit: 'µg/m³' },
+  { key: 'so2',  label: 'SO₂',   unit: 'µg/m³' },
+  { key: 'co',   label: 'CO',    unit: 'mg/m³' }
+];
+function aqFromRow(h, i) {
+  return calcAqi({
+    pm25: h.pm2_5 ? h.pm2_5[i] : null,
+    pm10: h.pm10 ? h.pm10[i] : null,
+    so2: h.sulphur_dioxide ? h.sulphur_dioxide[i] : null,
+    no2: h.nitrogen_dioxide ? h.nitrogen_dioxide[i] : null,
+    co: h.carbon_monoxide ? h.carbon_monoxide[i] : null,
+    o3: h.ozone ? h.ozone[i] : null
+  });
+}
+
+/* ============ 空气质量渲染 ============ */
+function renderAQI(a) {
+  const c = a.current || {};
+  const now = calcAqi({ pm25: c.pm2_5, pm10: c.pm10, so2: c.sulphur_dioxide, no2: c.nitrogen_dioxide, co: c.carbon_monoxide, o3: c.ozone });
+  const lv = aqiLevel(now.aqi);
+  const card = el('aqiCard');
+  card.style.setProperty('--aqi', lv.color);
+  el('aqiVal').textContent = now.aqi;
+  el('aqiLevel').textContent = lv.name;
+  el('aqiLevel').style.color = lv.color;
+  el('aqiTip').textContent = lv.tip;
+  const pName = now.primary ? (POLLUTANTS.find(p => p.key === now.primary) || {}).label : '无';
+  el('aqiPrimary').textContent = now.primary ? ('首要污染物 ' + pName) : '无明显首要污染物';
+  el('aqiMark').style.left = Math.min(100, Math.max(1, now.aqi / 3)) + '%';
+
+  /* 分项 */
+  const box = el('pollutants'); box.innerHTML = '';
+  POLLUTANTS.forEach(p => {
+    const raw = p.key === 'pm25' ? c.pm2_5 : p.key === 'pm10' ? c.pm10 : p.key === 'o3' ? c.ozone :
+                p.key === 'no2' ? c.nitrogen_dioxide : p.key === 'so2' ? c.sulphur_dioxide : c.carbon_monoxide;
+    const val = p.key === 'co' ? (raw == null ? null : raw / 1000) : raw;
+    const sub = now.parts[p.key];
+    const w = sub == null ? 0 : Math.min(100, Math.max(3, sub / 3));
+    const col = sub == null ? '#5b6b88' : aqiLevel(sub).color;
+    const d = document.createElement('div');
+    d.className = 'pol';
+    d.innerHTML = `<div class="pol-top"><span class="pol-k">${p.label}</span><span class="pol-v">${val == null ? '—' : (p.key === 'co' ? val.toFixed(2) : Math.round(val))}</span></div>
+      <div class="pol-track"><i style="width:${w}%;background:${col}"></i></div>
+      <div class="pol-u">${p.unit}</div>`;
+    box.appendChild(d);
+  });
+
+  /* 24 小时趋势（按小时算国标 AQI） */
+  const h = a.hourly || {};
+  if (h.time) {
+    const nowMs = Date.now();
+    let idx = h.time.findIndex(t => new Date(t).getTime() >= nowMs - 3600e3);
+    if (idx < 0) idx = 0;
+    const series = [];
+    for (let i = idx; i < Math.min(h.time.length, idx + 25); i++) series.push(aqFromRow(h, i).aqi);
+    drawAqiTrend(series);
+    /* 每天的最大 / 平均 AQI，给建议模块用 */
+    const daily = {};
+    for (let i = idx; i < h.time.length; i++) {
+      const day = dayKey(h.time[i], a.timezone);
+      const row = aqFromRow(h, i).aqi;
+      if (!daily[day]) daily[day] = { max: 0, sum: 0, n: 0 };
+      daily[day].max = Math.max(daily[day].max, row);
+      daily[day].sum += row; daily[day].n++;
+    }
+    state.aqiDaily = daily;
+    if (state.data) renderAdvice(state.data);
+  }
+}
+function drawAqiTrend(data) {
+  const cv = el('aqiTrend'); if (!cv || !data.length) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = cv.clientWidth || 300, hh = 58;
+  cv.width = w * dpr; cv.height = hh * dpr;
+  const g = cv.getContext('2d'); g.scale(dpr, dpr); g.clearRect(0, 0, w, hh);
+  const max = Math.max(60, Math.ceil(Math.max.apply(null, data) / 50) * 50);
+  const stepX = w / Math.max(1, data.length - 1);
+  const y = (v) => hh - 6 - (v / max) * (hh - 12);
+  g.beginPath();
+  data.forEach((v, i) => { const px = i * stepX, py = y(v); i ? g.lineTo(px, py) : g.moveTo(px, py); });
+  g.lineWidth = 2; g.strokeStyle = '#7ec8ff'; g.stroke();
+  g.lineTo((data.length - 1) * stepX, hh); g.lineTo(0, hh); g.closePath();
+  const grd = g.createLinearGradient(0, 0, 0, hh);
+  grd.addColorStop(0, 'rgba(90,169,255,.35)'); grd.addColorStop(1, 'rgba(90,169,255,0)');
+  g.fillStyle = grd; g.fill();
+  data.forEach((v, i) => {
+    if (i % 6 !== 0 && i !== data.length - 1) return;
+    const lv = aqiLevel(v);
+    g.beginPath(); g.arc(i * stepX, y(v), 2.6, 0, 7); g.fillStyle = lv.color; g.fill();
+  });
+}
+
+/* ============ 降水时段预测 ============ */
+const precipKind = (code, snow) => {
+  if (snow && snow > 0) return 'snow';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  if (code >= 95) return 'thunder';
+  return 'rain';
+};
+function renderPrecip(d) {
+  const box = el('precip'); if (!box) return;
+  const h = d.hourly || {};
+  if (!h.time) { box.innerHTML = '<div class="pr-empty">暂无降水数据</div>'; return; }
+  const nowMs = Date.now();
+  let idx = h.time.findIndex(t => new Date(t).getTime() >= nowMs - 1800e3);
+  if (idx < 0) idx = 0;
+  const end = Math.min(h.time.length, idx + 72);
+  const isWet = (i) => {
+    const p = h.precipitation ? h.precipitation[i] : 0;
+    const s = h.snowfall ? h.snowfall[i] : 0;
+    const prob = h.precipitation_probability ? h.precipitation_probability[i] : 0;
+    const code = h.weather_code ? h.weather_code[i] : 0;
+    const wetCode = (code >= 51 && code <= 67) || (code >= 71 && code <= 77) || (code >= 80 && code <= 86) || code >= 95;
+    return (p > 0.05 || s > 0.05) || (wetCode && prob >= 55);
+  };
+  const runs = [];
+  let cur = null;
+  for (let i = idx; i < end; i++) {
+    if (isWet(i)) {
+      if (!cur) cur = { start: i, end: i, sumP: 0, sumS: 0, peak: 0, prob: 0, kind: 'rain', code: 0 };
+      cur.end = i;
+      cur.sumP += (h.precipitation ? h.precipitation[i] : 0) || 0;
+      cur.sumS += (h.snowfall ? h.snowfall[i] : 0) || 0;
+      cur.prob = Math.max(cur.prob, h.precipitation_probability ? (h.precipitation_probability[i] || 0) : 0);
+      const code = h.weather_code ? h.weather_code[i] : 0;
+      if (code > cur.peak) { cur.peak = code; cur.code = code; }
+    } else if (cur) {
+      if (i - cur.end > 2) { runs.push(cur); cur = null; }
+    }
+  }
+  if (cur) runs.push(cur);
+
+  if (!runs.length) {
+    box.innerHTML = '<div class="pr-empty">未来 72 小时基本没有降水，伞可以先不带。</div>';
+    el('precipHead').textContent = '未来 72 小时：无降水';
+    return;
+  }
+  const first = runs[0];
+  el('precipHead').textContent = '未来 72 小时有 ' + runs.length + ' 段降水';
+  box.innerHTML = '';
+  runs.slice(0, 4).forEach((r) => {
+    const kind = precipKind(r.code, r.sumS);
+    const icon = kind === 'snow' ? '❄️' : kind === 'thunder' ? '⛈️' : '🌧️';
+    const word = kind === 'snow' ? '雪' : kind === 'thunder' ? '雷雨' : (wmo(r.code)[0] || '雨');
+    const t0 = h.time[r.start], t1 = h.time[r.end];
+    const amount = kind === 'snow'
+      ? (r.sumS > 0.1 ? '约 ' + r.sumS.toFixed(1) + ' cm' : '量很小')
+      : (r.sumP > 0.05 ? '约 ' + r.sumP.toFixed(1) + ' mm' : '以小雨为主');
+    const dur = r.end - r.start + 1;
+    const row = document.createElement('div');
+    row.className = 'pr-row';
+    row.innerHTML = `<div class="pr-ico">${icon}</div>
+      <div class="pr-main">
+        <div class="pr-when">${rangeText(t0, t1)}</div>
+        <div class="pr-desc">${word} · ${amount} · 约 ${dur} 小时 · 概率最高 ${Math.round(r.prob)}%</div>
+      </div>`;
+    box.appendChild(row);
+  });
+}
+function dayKey(t, tz) {
+  return String(t).slice(0, 10);
+}
+function dayLabel(t) {
+  const today = new Date(); const d = new Date(t);
+  const diff = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+  if (diff === 0) return '今天';
+  if (diff === 1) return '明天';
+  if (diff === 2) return '后天';
+  const w = ['周日','周一','周二','周三','周四','周五','周六'][d.getDay()];
+  return w;
+}
+function rangeText(t0, t1) {
+  const a = new Date(t0), b = new Date(t1);
+  const hm = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  const sameDay = a.toDateString() === b.toDateString();
+  return sameDay
+    ? `${dayLabel(t0)} ${hm(a)}–${hm(new Date(b.getTime() + 3600e3))}`
+    : `${dayLabel(t0)} ${hm(a)} – ${dayLabel(t1)} ${hm(new Date(b.getTime() + 3600e3))}`;
+}
+
+/* ============ 穿衣 / 出行建议 ============ */
+function clothAdvice(feel, tmax, tmin) {
+  if (feel >= 32) return '短袖短裤最舒服，户外久待记得防晒、多喝水。';
+  if (feel >= 28) return '短袖 + 薄长裤，怕晒加件防晒衣。';
+  if (feel >= 24) return '短袖或薄长袖都行，随身一件开衫备着。';
+  if (feel >= 20) return '薄长袖或衬衫，早晚加一件薄外套。';
+  if (feel >= 16) return '长袖 + 薄外套／风衣，白天单穿也行。';
+  if (feel >= 12) return '长袖 + 夹克／针织衫，风大时再加一层。';
+  if (feel >= 7)  return '毛衣或卫衣 + 外套，别只穿单件。';
+  if (feel >= 2)  return '厚外套／薄羽绒，围巾可以带上。';
+  if (feel >= -4) return '羽绒服 + 保暖内搭，帽子手套建议备上。';
+  if (feel >= -10) return '厚羽绒 + 抓绒内层，帽子围巾手套三件套。';
+  return '最厚的那套：厚羽绒、保暖内层、帽子围巾手套，尽量少在户外停留。';
+}
+function renderAdvice(d) {
+  const box = el('advice'); if (!box || !d.daily) return;
+  const dy = d.daily, hr = d.hourly || {};
+  /* 按天汇总小时湿度，用来判断干燥 / 闷热 */
+  const humByDay = {};
+  if (hr.time && hr.relative_humidity_2m) {
+    hr.time.forEach((t, i) => {
+      const v = hr.relative_humidity_2m[i]; if (v == null) return;
+      const k = String(t).slice(0, 10);
+      if (!humByDay[k]) humByDay[k] = { sum: 0, n: 0 };
+      humByDay[k].sum += v; humByDay[k].n++;
+    });
+  }
+  box.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    if (dy.time && dy.time[i] === undefined) break;
+    const code = dy.weather_code[i];
+    const tmax = dy.temperature_2m_max[i], tmin = dy.temperature_2m_min[i];
+    const amax = dy.apparent_temperature_max ? dy.apparent_temperature_max[i] : tmax;
+    const amin = dy.apparent_temperature_min ? dy.apparent_temperature_min[i] : tmin;
+    const feel = (amax + amin) / 2;
+    const pop = dy.precipitation_probability_max ? (dy.precipitation_probability_max[i] || 0) : 0;
+    const psum = dy.precipitation_sum ? (dy.precipitation_sum[i] || 0) : 0;
+    const snowSum = dy.snowfall_sum ? (dy.snowfall_sum[i] || 0) : 0;
+    const uv = dy.uv_index_max ? (dy.uv_index_max[i] || 0) : 0;
+    const wind = dy.wind_speed_10m_max ? (dy.wind_speed_10m_max[i] || 0) : 0;
+    const [wtext, wemoji] = wmo(code);
+    const kind = precipKind(code, snowSum);
+
+    /* 出行建议：按优先级组合，最多 3 条 */
+    const tips = [];
+    if (kind === 'snow' || snowSum > 0.1) tips.push('有雪，路面湿滑，鞋底要防滑、走路放慢');
+    else if (psum > 0.3 || pop >= 60) tips.push('大概率下雨，出门带伞');
+    else if (pop >= 35) tips.push('可能有零星降水，折叠伞放包里更稳');
+    if (wind >= 35) tips.push('风比较大（' + Math.round(wind) + ' km/h），骑车注意侧风');
+    if (uv >= 6) tips.push('紫外线强，防晒霜 / 帽子安排上');
+    if (tmax - tmin >= 10) tips.push('昼夜温差 ' + Math.round(tmax - tmin) + '°，早晚加一件');
+    if (feel <= 0 && (psum > 0 || pop >= 50)) tips.push('气温在零下，注意结冰路面');
+    const dayKeyStr = dy.time ? String(dy.time[i]).slice(0, 10) : '';
+    const humDay = humByDay[dayKeyStr] ? Math.round(humByDay[dayKeyStr].sum / humByDay[dayKeyStr].n) : null;
+    const hum = (i === 0 && d.current && d.current.relative_humidity_2m != null)
+      ? Math.round(d.current.relative_humidity_2m) : humDay;
+    if (hum != null && hum < 30) tips.push('空气很干（湿度 ' + hum + '%），多喝水、注意保湿');
+    if (hum != null && hum >= 85 && feel >= 25) tips.push('湿度大又闷热，穿透气排汗的衣服');
+    const aq = state.aqiDaily && state.aqiDaily[dayKeyStr] ? state.aqiDaily[dayKeyStr] : null;
+    if (aq) {
+      const al = aqiLevel(aq.max);
+      if (aq.max >= 200) tips.push('空气质量' + al.name + '（AQI ' + aq.max + '），尽量别在户外久待，外出戴口罩');
+      else if (aq.max >= 150) tips.push('空气质量' + al.name + '（AQI ' + aq.max + '），建议戴口罩、少剧烈运动');
+      else if (aq.max >= 100) tips.push('空气质量' + al.name + '（AQI ' + aq.max + '），敏感人群减少户外');
+    }
+    if (!tips.length) tips.push(code <= 1 ? '天气不错，适合出门走走' : '天气平稳，正常出行就行');
+
+    const aqText = aq ? `AQI ${aq.max} ${aqiLevel(aq.max).name}` : 'AQI 待更新';
+    const card = document.createElement('div');
+    card.className = 'acard';
+    card.innerHTML = `<div class="ac-top"><span class="ac-day">${dayLabel(dy.time[i])}</span>
+        <span class="ac-emoji">${wemoji}</span>
+        <span class="ac-wx">${wtext}</span>
+        <span class="ac-temp">${fmtT(tmin)}° ~ ${fmtT(tmax)}°</span></div>
+      <div class="ac-line"><span class="ac-tag">穿衣</span><span>${clothAdvice(feel, tmax, tmin)}</span></div>
+      <div class="ac-line"><span class="ac-tag">出行</span><span>${tips.slice(0, 3).join('；')}。</span></div>
+      <div class="ac-foot">降水概率 ${Math.round(pop)}% · ${aqText}</div>`;
+    box.appendChild(card);
+  }
+}
+
 /* ============ 天气请求 ============ */
 const WX_FIELDS = [
-  'current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m',
-  'hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m',
-  'daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,wind_speed_10m_max',
+  'current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,visibility',
+  'hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,precipitation_probability,rain,snowfall,weather_code,cloud_cover,wind_speed_10m,uv_index,visibility',
+  'daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_sum,precipitation_probability_max,precipitation_hours,rain_sum,snowfall_sum,uv_index_max,sunrise,sunset,wind_speed_10m_max',
   'timezone=auto', 'forecast_days=8', 'wind_speed_unit=kmh'
+].join('&');
+
+/* 空气质量：Open-Meteo Air Quality（CAMS 数据，免费无 Key） */
+const AQ_FIELDS = [
+  'current=pm2_5,pm10,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,ozone,us_aqi',
+  'hourly=pm2_5,pm10,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,ozone',
+  'timezone=auto', 'forecast_days=3'
 ].join('&');
 
 async function fetchWeather(lat, lon) {
@@ -399,6 +806,27 @@ async function fetchWeather(lat, lon) {
   const r = await fetch(url, { cache: 'no-store' });
   if (!r.ok) throw new Error('天气服务返回 ' + r.status);
   return r.json();
+}
+
+async function fetchAQI(lat, lon) {
+  const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&${AQ_FIELDS}`;
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('空气质量服务返回 ' + r.status);
+  return r.json();
+}
+
+async function loadAQI(place) {
+  try {
+    el('aqiVal').textContent = '…';
+    el('aqiLevel').textContent = '读取中';
+    const a = await fetchAQI(place.latitude, place.longitude);
+    state.aqi = a;
+    renderAQI(a);
+  } catch (e) {
+    el('aqiVal').textContent = '--';
+    el('aqiLevel').textContent = '获取失败';
+    el('aqiTip').textContent = '空气质量数据暂时没取到，点右上角 ⟳ 重试。';
+  }
 }
 
 async function loadPlace(place, opts = {}) {
@@ -411,6 +839,9 @@ async function loadPlace(place, opts = {}) {
     renderNow(d, place);
     renderHours(d);
     renderDays(d);
+    renderPrecip(d);
+    renderAdvice(d);
+    loadAQI(place);
     if (map && !opts.keepView) map.setView([place.latitude, place.longitude], opts.zoom || 8, { animate: true });
     if (marker) marker.setLatLng([place.latitude, place.longitude]);
     el('errBox').style.display = 'none';
@@ -421,8 +852,7 @@ async function loadPlace(place, opts = {}) {
   }
 }
 
-function renderNow(d, place) {
-  const c = d.current;
+function renderNow(d, place) {  const c = d.current;
   const [txt, emoji] = wmo(c.weather_code);
   applyScene(c.weather_code, c.is_day);
   el('nowEmoji').textContent = c.is_day === 0 ? (txt.includes('晴') ? '🌙' : emoji) : emoji;
@@ -485,10 +915,16 @@ function renderDays(d) {
     const left = ((lo - min) / span) * 100, width = Math.max(6, ((hi - lo) / span) * 100);
     const row = document.createElement('div');
     row.className = 'day';
+    const pop = dd.precipitation_probability_max ? (dd.precipitation_probability_max[i] || 0) : 0;
+    const snowS = dd.snowfall_sum ? (dd.snowfall_sum[i] || 0) : 0;
+    const popTxt = pop >= 20
+      ? `<span class="pop-tag">${snowS > 0.1 ? '雪' : '雨'} ${Math.round(pop)}%</span>`
+      : '';
     row.innerHTML = `<div class="d">${i === 0 ? '今天' : week[dt.getDay()]}</div>
       <div style="display:flex;align-items:center;gap:8px;min-width:0">
         <span title="${txt}" style="font-size:16px">${emoji}</span>
         <span style="font-size:12px;color:var(--fg-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${txt}</span>
+        ${popTxt}
       </div>
       <div style="position:relative;height:6px"><div class="bar" style="position:absolute;left:${left}%;width:${width}%"></div></div>
       <div class="r"><b>${fmtT(hi)}°</b> <span>${fmtT(lo)}°</span></div>`;
