@@ -507,7 +507,7 @@ function useBaseSource(idx, opt) {
 }
 
 function initMap() {
-  map = L.map('map', { zoomControl: true, attributionControl: true, preferCanvas: true })
+  map = L.map('map', { zoomControl: true, attributionControl: true, preferCanvas: true, fadeAnimation: false })
         .setView([FALLBACK.latitude, FALLBACK.longitude], 7);
 
   useBaseSource(0);
