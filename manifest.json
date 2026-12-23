@@ -1,0 +1,18 @@
+{
+  "name": "天气图谱 Weather Atlas",
+  "short_name": "天气图谱",
+  "description": "实时天气与动态天气地图：当前天气、逐小时、7 天预报、降雨雷达、云图、风场。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#0b1020",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
