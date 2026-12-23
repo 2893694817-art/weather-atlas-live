@@ -603,9 +603,11 @@ function useBaseSource(idx, opt) {
   const s = BASE_SOURCES[baseIdx];
   baseLayer = L.tileLayer(s.url, Object.assign({ maxZoom: 19 }, s.options)).addTo(map);
   baseLayer.on('tileload', () => { baseLoaded++; });
+  /* 只有“这个源一张瓦片都没成功过”时才算源不可用。
+     缩放过程中 Leaflet 会取消视野外的请求，那也会触发 tileerror，不能据此切源，否则会误判成空白地图 */
   baseLayer.on('tileerror', () => {
     baseErrors++;
-    if (baseErrors >= 4 && baseIdx < BASE_SOURCES.length - 1) {
+    if (baseLoaded === 0 && baseErrors >= 8 && baseIdx < BASE_SOURCES.length - 1 && state.layers.base) {
       useBaseSource(baseIdx + 1, { silent: false });
     }
   });
@@ -614,7 +616,7 @@ function useBaseSource(idx, opt) {
   /* 看门狗：8 秒内一张瓦片都没加载出来，说明这个源在当前网络不可用，自动换下一个 */
   const myIdx = baseIdx;
   setTimeout(() => {
-    if (baseIdx === myIdx && baseLoaded === 0 && baseIdx < BASE_SOURCES.length - 1) {
+    if (baseIdx === myIdx && baseLayer && baseLoaded === 0 && state.layers.base && baseIdx < BASE_SOURCES.length - 1) {
       useBaseSource(baseIdx + 1, { silent: false });
     }
   }, 8000);
@@ -705,7 +707,7 @@ document.querySelectorAll('.chip[data-layer]').forEach(btn => {
       updateNote();
     }
     if (k === 'wind') { on ? refreshWind() : windGroup.clearLayers(); updateNote(); }
-    if (k === 'base') { on ? baseLayer.addTo(map) : map.removeLayer(baseLayer); }
+    if (k === 'base') { on ? (baseLayer ? baseLayer.addTo(map) : useBaseSource(baseIdx)) : map.removeLayer(baseLayer); }
   };
 });
 el('timeline').style.display = 'none';
