@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>天气图谱 Weather Atlas</title>
-<meta name="description" content="移动端优先的实时天气与动态天气地图：当前天气、逐小时、7 天预报、降雨雷达、云图与风场。" />
+<meta name="description" content="移动端优先的实时天气与动态天气地图：当前天气、空气质量、逐小时、7 天预报、降雨雷达、云图与极光预测。" />
 <meta name="theme-color" content="#0b1020" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -263,6 +263,59 @@
     color:var(--fg);padding:10px 16px;border-radius:999px;font-size:13px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:3000}
   .toast.show{opacity:1}
   .hidden{display:none!important}
+
+  /* ===== 极光预测 ===== */
+  .auroracard{position:relative;overflow:hidden;margin-top:12px}
+  .auroracard::before{content:'';position:absolute;inset:-40% -20% auto -20%;height:180px;pointer-events:none;
+    background:radial-gradient(60% 80% at 30% 0%,rgba(80,255,190,.16),transparent 70%),
+               radial-gradient(50% 70% at 75% 10%,rgba(120,140,255,.18),transparent 72%)}
+  .au-head{display:flex;gap:14px;align-items:center;position:relative}
+  .au-big{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px;
+    background:linear-gradient(135deg,#7ef0d0,#9ad7ff 60%,#c9b7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .au-big small{font-size:16px;font-weight:600;-webkit-text-fill-color:#9fb2cf;margin-left:2px}
+  .au-info{flex:1;min-width:0}
+  .au-level{font-size:14px;font-weight:700}
+  .au-window{font-size:13px;color:#cfe0f6;margin-top:3px}
+  .au-meta{font-size:11px;color:#7f8daa;margin-top:3px}
+  .au-cta{font-size:12px;color:#7ef0d0;margin-top:6px;cursor:pointer}
+  .au-cta b{color:#fff}
+  .au-factors{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .au-factors .fx{font-size:11px;color:#9fb2cf;background:rgba(255,255,255,.05);border:1px solid var(--card-b);
+    border-radius:999px;padding:4px 9px}
+  .au-factors .fx b{color:#e8f1ff;font-weight:700}
+  .au-picker{display:flex;gap:8px;align-items:flex-start;margin-top:12px}
+  .au-lb{font-size:11px;color:#7f8daa;flex:0 0 auto;padding-top:7px}
+  .au-seg{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+  .au-seg button{border:1px solid var(--card-b);background:rgba(255,255,255,.04);color:var(--fg-dim);border-radius:999px;
+    padding:6px 11px;font-size:12px;cursor:pointer;transition:background .18s,color .18s,border-color .18s}
+  .au-seg button.on{background:linear-gradient(135deg,rgba(126,240,208,.24),rgba(120,140,255,.22));color:#fff;
+    border-color:rgba(126,240,208,.5)}
+  .au-gridhead{display:flex;justify-content:space-between;font-size:11px;color:#7f8daa;margin:16px 0 6px}
+  .au-table{display:flex;flex-direction:column;gap:6px}
+  .au-row{display:flex;align-items:center;gap:8px}
+  .au-day{flex:0 0 44px;font-size:11px;color:#9fb2cf;text-align:right}
+  .au-cells{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;min-width:0}
+  .au-cell{height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;
+    color:#08131f;font-weight:700;font-variant-numeric:tabular-nums;
+    background:color-mix(in srgb,var(--c) calc(var(--o)*100%),rgba(255,255,255,.07))}
+  .au-cell.na{background:rgba(255,255,255,.04);color:#4a5a75;font-weight:500}
+  .au-cell.nokp{background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 4px,rgba(255,255,255,.02) 4px 8px)}
+  .au-sub{font-size:11px;color:#7f8daa;margin:16px 0 6px}
+  .au-spots{display:flex;flex-direction:column;gap:6px}
+  .au-spot{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.04);border:1px solid var(--card-b);
+    border-radius:10px;padding:9px 11px;cursor:pointer;transition:background .18s}
+  .au-spot:active{background:rgba(126,240,208,.12)}
+  .as-idx{width:18px;height:18px;flex:0 0 18px;border-radius:50%;background:linear-gradient(135deg,#7ef0d0,#5aa9ff);
+    color:#04101f;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .as-name{font-size:13px;color:#e8f1ff;flex:1;min-width:0}
+  .as-name small{display:block;font-size:10px;color:#7f8daa;margin-top:2px;font-weight:400}
+  .as-meta{font-size:11px;color:#9fb2cf;font-variant-numeric:tabular-nums;text-align:right;line-height:1.35}
+  .as-prob{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;flex:0 0 auto;min-width:38px;text-align:right}
+  @media(max-width:430px){.as-meta{font-size:10px}}
+  .au-tips{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+  .au-tip{font-size:11.5px;line-height:1.65;color:#9fb2cf;background:rgba(255,255,255,.03);
+    border-left:2px solid rgba(126,240,208,.45);border-radius:0 8px 8px 0;padding:7px 10px}
+  @media(max-width:430px){.au-big{font-size:38px}.au-day{flex:0 0 38px;font-size:10px}.au-cell{height:24px;font-size:9px}}
 </style>
 </head>
 <body data-wx="partly" data-tod="day">
@@ -393,7 +446,6 @@
       <button class="chip on" data-layer="base">底图</button>
       <button class="chip" data-layer="radar">降雨雷达</button>
       <button class="chip" data-layer="clouds">云图</button>
-      <button class="chip" data-layer="wind">风场</button>
       <span class="spacer"></span>
       <button class="chip" id="fitBtn">回到定位点</button>
     </div>
@@ -410,13 +462,56 @@
     <div class="note" id="mapNote">点击地图任意位置可查看该点天气。</div>
   </div>
 
+  <!-- 极光预测 -->
+  <h2 class="sec">极光预测 · 未来 7 天</h2>
+  <div class="card auroracard">
+    <div class="au-head">
+      <div class="au-big"><span id="auProb">--</span><small>%</small></div>
+      <div class="au-info">
+        <div class="au-level" id="auLevel">读取中…</div>
+        <div class="au-window" id="auWindow">最佳窗口 —</div>
+        <div class="au-meta" id="auMeta">磁纬 —</div>
+        <div class="au-cta" id="auCta"></div>
+      </div>
+    </div>
+    <div class="au-factors" id="auFactors"></div>
+    <div class="au-picker">
+      <span class="au-lb">观测地</span>
+      <div class="au-seg">
+        <button class="on" data-au-place="here">我的位置</button>
+        <button data-au-place="mohe">漠河</button>
+        <button data-au-place="troms">特罗姆瑟</button>
+        <button data-au-place="reyk">雷克雅未克</button>
+        <button data-au-place="yellow">黄刀镇</button>
+        <button data-au-place="fair">费尔班克斯</button>
+      </div>
+    </div>
+    <div class="au-picker">
+      <span class="au-lb">光污染</span>
+      <div class="au-seg">
+        <button data-au-lp="city">城市</button>
+        <button data-au-lp="town">城镇</button>
+        <button class="on" data-au-lp="suburb">郊区</button>
+        <button data-au-lp="dark">暗夜</button>
+      </div>
+    </div>
+    <div class="au-gridhead"><span id="auGridHead">夜间时段 · 每 3 小时（当地时间）</span><span>概率%</span></div>
+    <div class="au-table" id="auTable"><div class="au-tip">正在取 Kp 指数与云量…</div></div>
+    <div class="au-sub">全球热门观测地 · 同一时段比拼（点一下切过去）</div>
+    <div class="au-spots" id="auWorld"><div class="au-tip">正在比较各个观测地的天气…</div></div>
+    <div class="au-sub" id="auSpotsTitle">周边最佳观测点</div>
+    <div class="au-spots" id="auSpots"></div>
+    <div class="au-tips" id="auTips"></div>
+    <div class="au-tip" id="auTipErr" style="display:none"></div>
+  </div>
+
   <footer>
-    数据来源：天气预报与风场 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（免费、无需 API Key）；
+    数据来源：天气预报 <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>（免费、无需 API Key）；
     雷达与卫星云图 <a href="https://www.rainviewer.com/api.html" target="_blank" rel="noopener">RainViewer</a>（雷达为过去约 2 小时观测，非预报）；
     云图亦可用 <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a>（NOAA-20 真彩，当日）；
     空气质量（PM2.5 / PM10 / O₃ / NO₂ / SO₂ / CO）来自 <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noopener">Open-Meteo Air Quality</a>（CAMS 欧洲中期预报中心的模式数据，非地面监测站实测），AQI 按中国国标 HJ 633-2012 近似计算；
     底图默认 <a href="https://www.amap.com" target="_blank" rel="noopener">高德地图</a>（国内加载快；加载失败会自动切换到 <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>）。
-    <br/>说明：雷达/云图为“已观测”数据，天气预报为模型“预报”数据，二者时间含义不同，请勿混用。风场为 10 米高度预报模型风，不是实测风速。
+    <br/>说明：雷达/云图为“已观测”数据，天气预报为模型“预报”数据，二者时间含义不同，请勿混用。极光概率为 Kp 预报 + 云量 + 光污染的经验估算，非官方预报。
     <div id="buildTag" style="margin-top:8px;opacity:.7">Weather Atlas · 静态版</div>
   </footer>
 </div>
@@ -431,9 +526,11 @@ const state = {
   place: null,          // {name, latitude, longitude, admin1}
   unit: 'c',            // 'c' | 'f'
   data: null,           // Open-Meteo forecast 原始返回
-  layers: { base: true, radar: false, clouds: false, wind: false },
+  layers: { base: true, radar: false, clouds: false },
   radarFrames: [], satFrame: null, frameIdx: 0, playing: false, playTimer: null,
   geoGranted: false,
+  aurora: { key: 'here', name: '我的位置', lat: null, lon: null, lp: 0.90 },
+  auroraCloud: null, auroraModel: null, kpList: null, nowKp: null,
 };
 
 const $ = (s) => document.querySelector(s);
@@ -842,6 +939,11 @@ async function loadPlace(place, opts = {}) {
     renderPrecip(d);
     renderAdvice(d);
     loadAQI(place);
+    if (state.aurora.key === 'here') {
+      state.aurora.lat = place.latitude;
+      state.aurora.lon = place.longitude;
+      loadAurora();
+    }
     if (map && !opts.keepView) map.setView([place.latitude, place.longitude], opts.zoom || 8, { animate: true });
     if (marker) marker.setLatLng([place.latitude, place.longitude]);
     el('errBox').style.display = 'none';
@@ -997,12 +1099,11 @@ el('unitBtn').onclick = () => {
   state.unit = state.unit === 'c' ? 'f' : 'c';
   el('unitBtn').textContent = state.unit === 'c' ? '°C' : '°F';
   if (state.data) { renderNow(state.data, state.place); renderHours(state.data); renderDays(state.data); }
-  if (state.layers.wind) refreshWind();
 };
 el('refreshBtn').onclick = () => { if (state.place) { loadPlace(state.place, { keepView: true }); loadRadar(); toast('已刷新'); } };
 
 /* ============ 地图 ============ */
-let map = null, marker = null, baseLayer = null, radarLayer = null, cloudLayer = null, windGroup = null, windLayerOn = false;
+let map = null, marker = null, baseLayer = null, radarLayer = null, cloudLayer = null;
 
 /* NASA GIBS：NOAA-20 卫星真彩（真实云图，非模拟），免 key */
 function gibsDate(offsetDays) {
@@ -1073,8 +1174,6 @@ function initMap() {
     radius: 7, color: '#7ef0d0', weight: 2, fillColor: '#5aa9ff', fillOpacity: .9
   }).addTo(map);
 
-  windGroup = L.layerGroup().addTo(map);
-
   map.on('click', async (e) => {
     const { lat, lng } = e.latlng;
     const p = L.popup().setLatLng(e.latlng).setContent('<div class="pop">正在查询…</div>').openOn(map);
@@ -1101,8 +1200,6 @@ function initMap() {
       loadPlace({ name: '选中位置', latitude: ll.lat, longitude: ll.lng, admin1: '' }, { zoom: map.getZoom() });
     };
   });
-
-  map.on('moveend', () => { if (state.layers.wind) refreshWind(); });
 
   /* 手机端尺寸修正：容器尺寸变化后重算，避免地图黑屏/空白 */
   const fixSize = () => { try { map.invalidateSize(); } catch (e) {} };
@@ -1142,7 +1239,6 @@ document.querySelectorAll('.chip[data-layer]').forEach(btn => {
       } else map.removeLayer(cloudLayer);
       updateNote();
     }
-    if (k === 'wind') { on ? refreshWind() : windGroup.clearLayers(); updateNote(); }
     if (k === 'base') { on ? (baseLayer ? baseLayer.addTo(map) : useBaseSource(baseIdx)) : map.removeLayer(baseLayer); }
   };
 });
@@ -1153,7 +1249,6 @@ function updateNote() {
   const parts = [];
   if (state.layers.radar) parts.push('雷达：过去约 2 小时观测，10 分钟一帧；数据源原生最高 7 级，再放大会是放大显示（不是糊掉了）');
   if (state.layers.clouds) parts.push('云图：NOAA-20 卫星真彩（当日，约几小时前，夜间区域偏暗）');
-  if (state.layers.wind) parts.push('风场：Open-Meteo 10 米预报模型风（非实测）');
   el('mapNote').textContent = (parts.length ? parts.join(' · ') : '点击地图任意位置可查看该点天气。');
 }
 
@@ -1212,46 +1307,491 @@ function stopPlay() {
   clearInterval(state.playTimer); state.playTimer = null;
 }
 
-/* ============ 风场（Open-Meteo 多点取样） ============ */
-let windBusy = false;
-async function refreshWind() {
-  if (!map || windBusy) return;
-  windBusy = true;
-  try {
-    const b = map.getBounds();
-    const rows = 6, cols = 6;
-    const lats = [], lons = [];
-    for (let i = 0; i < rows; i++) {
-      for (let j = 0; j < cols; j++) {
-        lats.push((b.getSouth() + (b.getNorth() - b.getSouth()) * (i + .5) / rows).toFixed(3));
-        lons.push((b.getWest() + (b.getEast() - b.getWest()) * (j + .5) / cols).toFixed(3));
+/* ============ 极光预测 ============ */
+const AURORA_PLACES = [
+  { key: 'here',  name: '我的位置', lat: null, lon: null },
+  { key: 'mohe',  name: '漠河',    lat: 53.47, lon: 122.34 },
+  { key: 'troms', name: '特罗姆瑟', lat: 69.65, lon: 18.96 },
+  { key: 'reyk',  name: '雷克雅未克', lat: 64.13, lon: -21.90 },
+  { key: 'yellow',name: '黄刀镇',  lat: 62.45, lon: -114.37 },
+  { key: 'fair',  name: '费尔班克斯', lat: 64.84, lon: -147.72 }
+];
+const LP_LEVELS = [
+  { key: 'city', name: '城市', f: 0.55 },
+  { key: 'town', name: '城镇', f: 0.75 },
+  { key: 'suburb', name: '郊区', f: 0.90 },
+  { key: 'dark', name: '暗夜', f: 1.00 }
+];
+/* 主源：NOAA 3 天文本预报（含今天，8 个 3 小时时段）；备源：JSON 预报 */
+const KP_TEXT_URL = 'https://services.swpc.noaa.gov/text/3-day-forecast.txt';
+const KP_URL = 'https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json';
+const MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+let kpCache = null, kpCacheAt = 0;
+
+async function fetchKpText() {
+  const r = await fetch(KP_TEXT_URL, { cache: 'no-store' });
+  if (!r.ok) throw new Error('3 天预报返回 ' + r.status);
+  const txt = await r.text();
+  const blk = txt.split(/NOAA Kp index breakdown/)[1];
+  if (!blk) throw new Error('3 天预报格式变了');
+  const lines = blk.split('\n').map(s => s.replace(/\r/g, '').trimEnd());
+  const head = lines.find(s => /\b[A-Z][a-z]{2}\s+\d{1,2}/.test(s) && /-/.test(s));
+  if (!head) throw new Error('3 天预报表头缺失');
+  /* 表头形如 "Dec 24-Dec 26 2026"，按起止日生成完整日期序列 */
+  const hm2 = head.match(/([A-Z][a-z]{2})\s+(\d{1,2})\s*-\s*(?:([A-Z][a-z]{2})\s+)?(\d{1,2})\s+(\d{4})/);
+  if (!hm2 || MON[hm2[1]] == null || MON[hm2[3] || hm2[1]] == null) throw new Error('3 天预报表头无法解析');
+  const year = +hm2[5];
+  const endMon = MON[hm2[3] || hm2[1]];
+  let startTs = Date.UTC(year, MON[hm2[1]], +hm2[2]);
+  let endTs = Date.UTC(year, endMon, +hm2[4]);
+  if (endTs < startTs) endTs = Date.UTC(year + 1, endMon, +hm2[4]);
+  const days = [];
+  for (let t = startTs; t <= endTs && days.length < 7; t += 86400e3) {
+    const dd = new Date(t);
+    days.push({ y: dd.getUTCFullYear(), m: dd.getUTCMonth(), d: dd.getUTCDate() });
+  }
+  if (!days.length) throw new Error('3 天预报日期缺失');
+  const list = [];
+  lines.forEach(line => {
+    const rm = line.match(/^(\d{2})-(\d{2})UT\s+(.+)$/);
+    if (!rm) return;
+    const h = +rm[1];
+    /* 每段形如 "5.00 (G1)" 或 "3.67"，按出现顺序对应各天 */
+    const cells = rm[3].match(/\d+\.\d+(?:\s*\(G\d\))?|\d+(?:\s*\(G\d\))?/g) || [];
+    cells.slice(0, days.length).forEach((cell, j) => {
+      const kp = parseFloat(cell);
+      if (!isFinite(kp)) return;
+      const g = (cell.match(/\(G(\d)\)/) || [])[1];
+      const dd = days[j];
+      list.push({ t: Date.UTC(dd.y, dd.m, dd.d, h), kp, g: g ? 'G' + g : null });
+    });
+  });
+  if (!list.length) throw new Error('3 天预报解析为空');
+  list.sort((a, b) => a.t - b.t);
+  return list;
+}
+
+async function fetchKpJson() {
+  const r = await fetch(KP_URL, { cache: 'no-store' });
+  if (!r.ok) throw new Error('Kp 预报返回 ' + r.status);
+  const raw = await r.json();
+  const list = [];
+  raw.forEach(row => {
+    let t, kp, kind;
+    if (Array.isArray(row)) { t = row[0]; kp = Number(row[1]); kind = row[2]; }
+    else { t = row.time_tag; kp = Number(row.kp); kind = row.observed; }
+    if (!t || !isFinite(kp)) return;
+    if (String(kind || '').toLowerCase() === 'observed') return;
+    const d = new Date(String(t).replace(' ', 'T') + 'Z');
+    if (!isNaN(d.getTime())) list.push({ t: d.getTime(), kp: Math.round(kp * 100) / 100, g: null });
+  });
+  if (!list.length) throw new Error('Kp 预报为空');
+  return list;
+}
+
+async function fetchKp() {
+  if (kpCache && Date.now() - kpCacheAt < 30 * 60e3) return kpCache;
+  let list = null;
+  try { list = await fetchKpText(); } catch (e) { list = null; }
+  if (!list) list = await fetchKpJson();
+  kpCache = list; kpCacheAt = Date.now();
+  return list;
+}
+/* 实测 Kp（每 1 分钟更新） */
+async function fetchNowKp() {
+  const r = await fetch('https://services.swpc.noaa.gov/json/planetary_k_index_1m.json', { cache: 'no-store' });
+  if (!r.ok) throw new Error('实测 Kp 返回 ' + r.status);
+  const arr = await r.json();
+  const last = arr[arr.length - 1] || {};
+  const kp = Number(last.estimated_kp != null ? last.estimated_kp : last.kp_index);
+  return isFinite(kp) ? Math.round(kp * 100) / 100 : null;
+}
+/* 只认落在该 3 小时范围内的时段，不跨时段外推 */
+function kpAt(list, ts) {
+  if (!list || !list.length) return null;
+  for (let i = 0; i < list.length; i++) {
+    if (ts >= list[i].t && ts < list[i].t + 3 * 3600e3) return list[i];
+  }
+  return null;
+}
+/* 磁纬（偶极近似） */
+function magLat(lat, lon) {
+  const rad = Math.PI / 180, pLat = 80.65 * rad, pLon = -72.68 * rad;
+  const s = Math.sin(lat * rad) * Math.sin(pLat) + Math.cos(lat * rad) * Math.cos(pLat) * Math.cos(lon * rad - pLon);
+  return Math.asin(Math.max(-1, Math.min(1, s))) / rad;
+}
+/* 太阳高度角（判断是否天黑） */
+function sunElev(lat, lon, ts) {
+  const rad = Math.PI / 180;
+  const n = ts / 86400000 + 2440587.5 - 2451545.0;
+  const L = (280.460 + 0.9856474 * n) % 360;
+  const g = ((357.528 + 0.9856003 * n) % 360) * rad;
+  const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * rad;
+  const eps = (23.439 - 0.0000004 * n) * rad;
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lambda));
+  const ra = Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda));
+  const gmst = (18.697374558 + 24.06570982441908 * n) % 24;
+  const lst = (gmst * 15 + lon + 360) % 360;
+  let H = lst * rad - ra;
+  while (H > Math.PI) H -= 2 * Math.PI;
+  while (H < -Math.PI) H += 2 * Math.PI;
+  const el = Math.asin(Math.sin(lat * rad) * Math.sin(dec) + Math.cos(lat * rad) * Math.cos(dec) * Math.cos(H));
+  return el / rad;
+}
+/* 月相照度 0~1（近似） */
+function moonIllum(ts) {
+  const syn = 29.530588853;
+  const newMoon = Date.UTC(2000, 0, 6, 18, 14);
+  const age = (((ts - newMoon) / 86400000) % syn + syn) % syn;
+  return (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
+}
+function geoProb(kp, mlat) {
+  const boundary = 66.5 - 2.5 * kp;      /* 极光卵赤道侧边界（磁纬），Kp0≈66.5，Kp9≈44 */
+  const d = mlat - boundary;             /* 越往北（磁纬越高）越容易看到 */
+  if (d >= 3) return 1;
+  if (d >= 0) return 0.35 + (d / 3) * 0.6;
+  if (d >= -3) return 0.04 + ((d + 3) / 3) * 0.30;
+  if (d >= -8) return 0.01 + ((d + 8) / 5) * 0.03;
+  return 0.005;
+}
+const cloudFactor = (c) => Math.max(0.05, 1 - 0.95 * Math.pow(Math.max(0, Math.min(100, c)) / 100, 1.1));
+const auLevel = (p) => p >= 70 ? { name: '极佳', color: '#3fd98a' } : p >= 45 ? { name: '有戏', color: '#c9e04d' }
+  : p >= 20 ? { name: '偏低', color: '#ffb020' } : { name: '基本没戏', color: '#7f8daa' };
+
+async function fetchCloudSeries(lat, lon) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=cloud_cover&timezone=auto&forecast_days=8`;
+  const r = await fetch(url, { cache: 'no-store' });
+  if (!r.ok) throw new Error('云量服务返回 ' + r.status);
+  return r.json();
+}
+
+/* 逐小时算极光概率：按“观测地本地日历天”分组，只保留尚未到来的小时 */
+function buildAurora(lat, lon, cloudSeries, kpList, lpFactor) {
+  const ch = (cloudSeries && cloudSeries.hourly) || {};
+  const cloudMap = {};
+  if (ch.time) ch.time.forEach((t, i) => { cloudMap[String(t).slice(0, 13)] = ch.cloud_cover ? ch.cloud_cover[i] : null; });
+  const mlat = magLat(lat, lon);
+  const days = [];
+  const off = (cloudSeries && cloudSeries.utc_offset_seconds != null) ? cloudSeries.utc_offset_seconds : 0;
+  const p2 = (x) => String(x).padStart(2, '0');
+  const nowMs = Date.now();
+  const localNow = new Date(nowMs + off * 1000);
+  const baseUtc = Date.UTC(localNow.getUTCFullYear(), localNow.getUTCMonth(), localNow.getUTCDate());
+  const WD = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  for (let d = 0; d < 7; d++) {
+    const dayUtc = baseUtc + d * 86400e3;                    /* 本地 00:00 的 UTC 时刻 */
+    const dd = new Date(dayUtc);
+    const y = dd.getUTCFullYear(), mo = dd.getUTCMonth() + 1, da = dd.getUTCDate();
+    const label = d === 0 ? '今天' : d === 1 ? '明天' : d === 2 ? '后天' : WD[dd.getUTCDay()];
+    const dayHours = [];
+    for (let h = 0; h < 24; h++) {
+      const ts = dayUtc + h * 3600e3 - off * 1000;           /* 绝对时间 */
+      if (ts < nowMs - 1800e3) continue;                      /* 过去的小时不展示 */
+      if (sunElev(lat, lon, ts) >= -12) continue;             /* 天没黑透 */
+      const kpE = kpAt(kpList, ts);
+      const kp = kpE ? kpE.kp : null;
+      const g = kpE ? kpE.g : null;
+      const key = y + '-' + p2(mo) + '-' + p2(da) + 'T' + p2(h);   /* 与 Open-Meteo 本地时间字符串对齐 */
+      const cloud = cloudMap[key];
+      const mf = 1 - 0.40 * moonIllum(ts);
+      let p = null;
+      if (kp != null) {
+        p = geoProb(kp, mlat) * cloudFactor(cloud == null ? 50 : cloud) * lpFactor * mf * 100;
+        p = Math.max(0.4, Math.min(99, p));
       }
+      dayHours.push({ ts, hour: h, kp, g, cloud, prob: p });
     }
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats.join(',')}&longitude=${lons.join(',')}&current=wind_speed_10m,wind_direction_10m&wind_speed_unit=kmh&timezone=UTC`;
+    days.push({ date: new Date(dayUtc), label, y, mo, da, hours: dayHours });
+  }
+  return { mlat, lat, lon, off, timezone: (cloudSeries && cloudSeries.timezone) || '', days };
+}
+
+function renderAurora(model) {
+  const box = el('auTable'); if (!box) return;
+  const nights = model.days.filter(d => d.hours.length);
+
+  /* 最佳窗口：7 天内概率最高的 3 小时时段 */
+  let best = null;
+  model.days.forEach(day => {
+    for (let i = 0; i < day.hours.length; i += 3) {
+      const seg = day.hours.slice(i, i + 3).filter(x => x.prob != null);
+      if (!seg.length) continue;
+      const avg = seg.reduce((a, b) => a + b.prob, 0) / seg.length;
+      if (!best || avg > best.avg) best = { avg, seg, day };
+    }
+  });
+
+  const nowProb = best ? Math.round(best.avg) : null;
+  const lv = nowProb == null ? { name: '待定', color: '#7f8daa' } : auLevel(nowProb);
+  el('auProb').textContent = nowProb == null ? '--' : (nowProb < 1 ? '<1' : nowProb);
+  el('auProb').style.color = lv.color;
+  el('auLevel').textContent = nowProb == null ? '暂无 Kp 预报' : ('最佳机会：' + lv.name);
+  el('auLevel').style.color = lv.color;
+  el('auMeta').textContent = `磁纬 ${model.mlat.toFixed(1)}° · 峰值 Kp ${best ? Math.max.apply(null, best.seg.map(x => x.kp == null ? 0 : x.kp)).toFixed(1) : '—'}`;
+  const tzLocal = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const head = el('auGridHead');
+  if (head) head.textContent = model.timezone && model.timezone !== tzLocal
+    ? `夜间时段（${model.timezone} 当地时间）` : '夜间时段 · 每 3 小时（当地时间）';
+
+  if (best) {
+    const a = best.seg[0], b = best.seg[best.seg.length - 1];
+    const hm = (x) => String(x.hour).padStart(2, '0') + ':00';
+    el('auWindow').textContent = `最佳窗口 ${best.day.label} ${hm(a)}–${String((b.hour + 1) % 24).padStart(2, '0')}:00`;
+  } else el('auWindow').textContent = '最佳窗口 —';
+
+  /* 影响因素 */
+  const factors = el('auFactors');
+  const fKp = best && best.seg[0].kp != null ? Math.round(Math.max.apply(null, best.seg.map(x => x.kp || 0)) * 10) / 10 : null;
+  const fCloud = best ? Math.round(best.seg.reduce((a, b) => a + (b.cloud == null ? 50 : b.cloud), 0) / best.seg.length) : null;
+  const lpName = (LP_LEVELS.find(x => Math.abs(x.f - model.lp) < 0.001) || {}).name || '—';
+  const moon = best ? Math.round(moonIllum(best.seg[0].ts) * 100) : null;
+  const gs = best ? best.seg.map(x => x.g).filter(Boolean) : [];
+  const gTop = gs.length ? gs.sort().pop() : null;
+  factors.innerHTML = `
+    ${model.nowKp == null ? '' : `<span class="fx">现在 Kp（实测） <b>${model.nowKp.toFixed(1)}</b></span><span class="fx">极光卵南界 <b>${(66.5 - 2.5 * model.nowKp).toFixed(0)}° 地磁</b></span>`}
+    <span class="fx">最佳窗口 Kp <b>${fKp == null ? '—' : fKp}</b>${gTop ? '（' + gTop + ' 磁暴）' : ''}</span>
+    <span class="fx">云量 <b>${fCloud == null ? '—' : fCloud + '%'}</b></span>
+    <span class="fx">月光 <b>${moon == null ? '—' : moon + '%'}</b></span>
+    <span class="fx">光污染 <b>${lpName}</b></span>`;
+
+  /* 7 天 × 夜间时段表 */
+  box.innerHTML = '';
+  nights.forEach(day => {
+    const row = document.createElement('div');
+    row.className = 'au-row';
+    const slots = [];
+    for (let h = 0; h < 24; h += 3) {
+      const seg = day.hours.filter(x => x.hour >= h && x.hour < h + 3 && x.prob != null);
+      if (!seg.length) { slots.push(null); continue; }
+      slots.push(Math.round(seg.reduce((a, b) => a + b.prob, 0) / seg.length));
+    }
+    const cells = slots.map((p, i) => {
+      const hh = String((i * 3) % 24).padStart(2, '0');
+      if (p == null) {
+        const segAll = day.hours.filter(x => x.hour >= i * 3 && x.hour < i * 3 + 3);
+        const noKp = segAll.length && segAll.every(x => x.kp == null);
+        if (segAll.length && noKp) return `<div class="au-cell na nokp" title="NOAA 只发布未来 3 天 Kp 预报">无</div>`;
+        return `<div class="au-cell na" title="该时段太阳还没落">—</div>`;
+      }
+      const l = auLevel(p);
+      return `<div class="au-cell" title="${hh}时左右" style="--c:${l.color};--o:${Math.max(.12, p / 100)}"><span>${p < 1 ? '&lt;1' : p}</span></div>`;
+    }).join('');
+    row.innerHTML = `<div class="au-day">${day.label}</div><div class="au-cells">${cells}</div>`;
+    box.appendChild(row);
+  });
+
+  /* 观测建议 */
+  const tips = el('auTips');
+  const need = (66.5 - model.mlat) / 2.5;
+  const tipsList = [];
+  const todayNoKp = model.days[0] && model.days[0].hours.length && model.days[0].hours.every(x => x.kp == null);
+  if (todayNoKp) tipsList.push('今晚这一夜 NOAA 还没给出逐 3 小时 Kp 预报（它的预报每天 08:00 左右更新一次），所以今天这行是“无”；等它更新后刷新即可看到今晚的判断。');
+  if (model.mlat < 45) {
+    tipsList.push(`这里的地磁纬度只有 ${model.mlat.toFixed(1)}°，理论上需要 Kp ≥ ${need.toFixed(1)} 才能把极光卵压到头顶，而 Kp 最大只有 9——所以在你当前这个位置基本看不到极光，上面那个个位数概率可以当成“没有”。`);
+    tipsList.push('真想看极光：把观测地切成漠河（国内唯一有戏，还要强磁暴）、特罗姆瑟 / 雷克雅未克 / 黄刀镇（常年有戏），或者把它当成出行选址的参考工具。');
+  } else if (need <= 0) {
+    tipsList.push(`当前地磁纬度 ${model.mlat.toFixed(1)}°，已经在极光卵正下方——只要天晴、远离城市灯光，几乎每晚都值得出门看。`);
+  } else {
+    tipsList.push(`当前地磁纬度 ${model.mlat.toFixed(1)}°，看到极光大约需要 Kp ≥ ${need.toFixed(1)}（越往北要求越低）。`);
+  }
+  tipsList.push('观测姿势：找北面开阔无遮挡的位置，避开城市灯光 20–30 km，眼睛适应黑暗 15 分钟以上；极光常出现在北方低空 10°–30° 仰角，别只盯着天顶。');
+  tipsList.push('概率 = 地磁强度（Kp + 地磁纬度）× 云量 × 光污染 × 月光 的经验估算，不是官方预报。NOAA 只发布未来 3 天 Kp，所以第 4–7 天标「无」。');
+  tips.innerHTML = tipsList.map(t => `<div class="au-tip">${t}</div>`).join('');
+}
+
+/* 全球热门观测地：同一时段横向比，直接回答“去哪儿看” */
+async function renderWorldRank(kpList, lpFactor) {
+  const box = el('auWorld'); if (!box) return;
+  if (!kpList || !kpList.length) { box.innerHTML = '<div class="au-tip">没有 Kp 预报，暂时无法排序。</div>'; return; }
+  const places = AURORA_PLACES.filter(p => p.key !== 'here');
+  try {
+    const lats = places.map(p => p.lat.toFixed(3)).join(',');
+    const lons = places.map(p => p.lon.toFixed(3)).join(',');
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=cloud_cover&timezone=UTC&forecast_days=4`;
     const r = await fetch(url, { cache: 'no-store' });
-    if (!r.ok) throw new Error('风场服务返回 ' + r.status);
+    if (!r.ok) throw new Error('云量 ' + r.status);
     let arr = await r.json();
     if (!Array.isArray(arr)) arr = [arr];
-    windGroup.clearLayers();
-    arr.forEach((d, k) => {
-      if (!d || !d.current) return;
-      const lat = +lats[k], lon = +lons[k];
-      const spd = d.current.wind_speed_10m, dir = d.current.wind_direction_10m;
-      if (spd == null || dir == null) return;
-      // 风向是"来向"，箭头指向去向
-      const rad = (dir + 180) * Math.PI / 180;
-      const kmPerDegLat = 111;
-      const lenDeg = Math.min(2.2, Math.max(.25, spd / 22)) * (map.getZoom() >= 9 ? 1 : .7) / Math.pow(2, Math.max(0, map.getZoom() - 6));
-      const dLat = Math.cos(rad) * lenDeg;
-      const dLon = Math.sin(rad) * lenDeg / Math.cos(lat * Math.PI / 180);
-      const color = spd > 40 ? '#ff6b6b' : spd > 25 ? '#ffb454' : spd > 12 ? '#7ef0d0' : '#8ec5ff';
-      L.polyline([[lat, lon], [lat + dLat, lon + dLon]], { color, weight: 2, opacity: .9 }).addTo(windGroup);
-      L.circleMarker([lat + dLat, lon + dLon], { radius: 2.5, color, fillColor: color, fillOpacity: 1, weight: 0 }).addTo(windGroup);
+    const p2 = (x) => String(x).padStart(2, '0');
+    const now = new Date(); now.setMinutes(0, 0, 0);
+    const rows = places.map((pl, k) => {
+      const h = (arr[k] && arr[k].hourly) || {};
+      const cmap = {};
+      if (h.time) h.time.forEach((t, i) => { cmap[String(t).slice(0, 13)] = h.cloud_cover ? h.cloud_cover[i] : 50; });
+      const mlat = magLat(pl.lat, pl.lon);
+      let best = null;
+      for (let i = 0; i < 4 * 24; i++) {
+        const dt = new Date(now.getTime() + i * 3600e3);
+        const ts = dt.getTime();
+        if (sunElev(pl.lat, pl.lon, ts) >= -12) continue;
+        const e = kpAt(kpList, ts);
+        if (!e) continue;
+        const key = dt.getUTCFullYear() + '-' + p2(dt.getUTCMonth() + 1) + '-' + p2(dt.getUTCDate()) + 'T' + p2(dt.getUTCHours());
+        const cloud = cmap[key] == null ? 50 : cmap[key];
+        const prob = Math.max(0.4, Math.min(99, geoProb(e.kp, mlat) * cloudFactor(cloud) * lpFactor * (1 - 0.40 * moonIllum(ts)) * 100));
+        if (!best || prob > best.prob) best = { prob, ts, kp: e.kp, g: e.g, cloud };
+      }
+      return { pl, mlat, best, prob: best ? best.prob : 0 };
+    });
+    rows.sort((a, b) => b.prob - a.prob);
+    const cta = el('auCta');
+    if (cta) {
+      const top = rows[0];
+      if (top && top.prob > 0) {
+        cta.innerHTML = `现在最有戏的地方：<b>${top.pl.name}</b> ${top.prob < 1 ? '&lt;1' : Math.round(top.prob)}% · 点我切过去`;
+        cta.dataset.auPlace = top.pl.key;
+      } else cta.innerHTML = '';
+    }
+    box.innerHTML = rows.map((row, idx) => {
+      const offMin = Math.round(row.pl.lon / 15 * 60);
+      const lt = row.best ? new Date(row.best.ts + offMin * 60e3) : null;
+      const when = lt ? `${lt.getUTCMonth() + 1}/${lt.getUTCDate()} 当地 ${p2(lt.getUTCHours())}:00` : '—';
+      const l = auLevel(row.prob);
+      return `<div class="au-spot world" data-au-place="${row.pl.key}">
+        <span class="as-idx">${idx + 1}</span>
+        <span class="as-name">${row.pl.name}<small>磁纬 ${row.mlat.toFixed(0)}°</small></span>
+        <span class="as-meta">${when}${row.best ? ' · Kp ' + row.best.kp.toFixed(1) + (row.best.g ? ' ' + row.best.g : '') + ' · 云 ' + Math.round(row.best.cloud) + '%' : ''}</span>
+        <span class="as-prob" style="color:${l.color}">${row.prob < 1 ? '<1' : Math.round(row.prob)}%</span>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    box.innerHTML = '<div class="au-tip">热门观测地排序失败：' + (e.message || e) + '</div>';
+  }
+}
+
+/* 周边最佳观测点：一次请求多个坐标的云量 */
+async function findAuroraSpots(lat, lon, mlat, kpRef, lpFactor, windowHours) {
+  const box = el('auSpots'); if (!box) return;
+  const title = el('auSpotsTitle');
+  if (mlat < 45) {
+    /* 本地完全看不到极光时，周边选点没有意义 */
+    if (title) title.style.display = 'none';
+    box.innerHTML = '<div class="au-tip">你所在纬度太低，周边 150 km 内选点也看不到极光，这里就不列了——看上面的热门观测地。</div>';
+    return;
+  }
+  if (title) title.style.display = '';
+  box.innerHTML = '<div class="au-tip">正在周边 150 km 内找云少的点…</div>';
+  const pts = [];
+  for (let i = -2; i <= 2; i++) {
+    for (let j = -2; j <= 2; j++) {
+      const dLat = i * 60 / 111;
+      const dLon = j * 60 / (111 * Math.cos(lat * Math.PI / 180));
+      pts.push({ lat: lat + dLat, lon: lon + dLon, i, j });
+    }
+  }
+  try {
+    const lats = pts.map(p => p.lat.toFixed(3)).join(',');
+    const lons = pts.map(p => p.lon.toFixed(3)).join(',');
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=cloud_cover&timezone=auto&forecast_days=2`;
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error('云量 ' + r.status);
+    let arr = await r.json();
+    if (!Array.isArray(arr)) arr = [arr];
+    const scored = pts.map((p, k) => {
+      const h = (arr[k] && arr[k].hourly) || {};
+      let sum = 0, n = 0;
+      if (h.time) {
+        h.time.forEach((t, idx) => {
+          const ts = new Date(t).getTime();
+          if (!windowHours) return;
+          if (ts < windowHours[0] || ts > windowHours[1]) return;
+          sum += (h.cloud_cover ? h.cloud_cover[idx] : 50) || 0; n++;
+        });
+      }
+      const cloud = n ? sum / n : 50;
+      const p2 = geoProb(kpRef == null ? 3 : kpRef, magLat(p.lat, p.lon)) * cloudFactor(cloud) * lpFactor * 100;
+      return { ...p, cloud, prob: Math.max(0.5, Math.min(99, p2)) };
+    });
+    scored.sort((a, b) => b.prob - a.prob);
+    const best3 = scored.slice(0, 3);
+    box.innerHTML = best3.map((s, idx) => {
+      const dx = (s.lon - lon) * Math.cos(lat * Math.PI / 180), dy = s.lat - lat;
+      const dist = Math.round(Math.sqrt(dx * dx + dy * dy) * 111);
+      const dirs = ['北', '东北', '东', '东南', '南', '西南', '西', '西北'];
+      const deg = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+      const dir = dirs[Math.round(deg / 45) % 8];
+      return `<div class="au-spot" data-lat="${s.lat.toFixed(3)}" data-lon="${s.lon.toFixed(3)}">
+        <span class="as-idx">${idx + 1}</span>
+        <span class="as-name">${dir}方 ${dist} km</span>
+        <span class="as-meta">云 ${Math.round(s.cloud)}% · 预计 ${Math.round(s.prob)}%</span>
+      </div>`;
+    }).join('');
+    box.querySelectorAll('.au-spot').forEach(node => {
+      node.onclick = () => {
+        const la = +node.dataset.lat, lo = +node.dataset.lon;
+        if (map) { map.setView([la, lo], 9, { animate: true }); L.circleMarker([la, lo], { radius: 8, color: '#7ef0d0', weight: 2, fillOpacity: .25 }).addTo(map).bindPopup('<div class="pop"><b>极光候选点</b>北面开阔、离城市灯光远的地方更适合。</div>').openPopup(); }
+        el('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
     });
   } catch (e) {
-    toast('风场加载失败：' + e.message);
-  } finally { windBusy = false; }
+    box.innerHTML = '<div class="au-tip">周边选点失败：' + (e.message || e) + '（不影响上面的概率）</div>';
+  }
 }
+
+async function loadAurora() {
+  const a = state.aurora;
+  if (a.lat == null || a.lon == null) {
+    const pl = state.place || FALLBACK;
+    a.lat = pl.latitude; a.lon = pl.longitude;
+  }
+  try {
+    const kpList = await fetchKp().catch(() => null);
+    state.kpList = kpList;
+    const nowKp = state.nowKp != null ? state.nowKp : await fetchNowKp().catch(() => null);
+    state.nowKp = nowKp;
+    const cloud = await fetchCloudSeries(a.lat, a.lon);
+    state.auroraCloud = cloud;
+    const model = buildAurora(a.lat, a.lon, cloud, kpList, a.lp);
+    model.lp = a.lp;
+    model.nowKp = nowKp;
+    state.auroraModel = model;
+    renderAurora(model);
+    renderWorldRank(kpList, a.lp);
+    /* 最佳窗口时间戳，用于筛周边点的云量 */
+    let bestWin = null, bestP = -1, bestKp = null;
+    model.days.slice(0, 2).forEach(day => {
+      for (let i = 0; i < day.hours.length; i += 3) {
+        const seg = day.hours.slice(i, i + 3).filter(x => x.prob != null);
+        if (!seg.length) continue;
+        const avg = seg.reduce((x, y) => x + y.prob, 0) / seg.length;
+        if (avg > bestP) { bestP = avg; bestWin = [seg[0].ts, seg[seg.length - 1].ts + 3600e3]; bestKp = Math.max.apply(null, seg.map(x => x.kp || 0)); }
+      }
+    });
+    findAuroraSpots(a.lat, a.lon, model.mlat, bestKp, a.lp, bestWin);
+  } catch (e) {
+    el('auLevel').textContent = '极光数据没取到';
+    el('auLevel').style.color = '#7f8daa';
+    el('auTipErr') && (el('auTipErr').textContent = e.message);
+  }
+}
+/* 观测地 / 光污染选择 */
+document.addEventListener('click', (ev) => {
+  const p = ev.target.closest && ev.target.closest('[data-au-place]');
+  if (p) {
+    const key = p.dataset.auPlace;
+    const preset = AURORA_PLACES.find(x => x.key === key);
+    state.aurora = {
+      key,
+      name: preset.name,
+      lat: preset.key === 'here' ? (state.place ? state.place.latitude : FALLBACK.latitude) : preset.lat,
+      lon: preset.key === 'here' ? (state.place ? state.place.longitude : FALLBACK.longitude) : preset.lon,
+      lp: state.aurora.lp
+    };
+    document.querySelectorAll('[data-au-place]').forEach(b => b.classList.toggle('on', b.dataset.auPlace === key));
+    loadAurora();
+    return;
+  }
+  const lp = ev.target.closest && ev.target.closest('[data-au-lp]');
+  if (lp) {
+    const key = lp.dataset.auLp;
+    state.aurora.lp = (LP_LEVELS.find(x => x.key === key) || {}).f || 0.9;
+    document.querySelectorAll('[data-au-lp]').forEach(b => b.classList.toggle('on', b.dataset.auLp === key));
+    if (state.auroraModel) {
+      const m = buildAurora(state.aurora.lat, state.aurora.lon, state.auroraCloud, state.kpList, state.aurora.lp);
+      m.lp = state.aurora.lp; m.nowKp = state.nowKp; state.auroraModel = m; renderAurora(m);
+    }
+  }
+});
 
 el('fitBtn').onclick = () => {
   if (state.place) map.setView([state.place.latitude, state.place.longitude], 9);
